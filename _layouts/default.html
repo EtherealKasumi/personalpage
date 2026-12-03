@@ -1107,21 +1107,24 @@
         }
 
         /* ===== 讲义文章：侧栏目录 + 收窄正文 ===== */
-        body.lecture-post .post-header { text-align: left; padding-bottom: 26px; margin-bottom: 24px; }
-        body.lecture-post .post-header h1 { margin-bottom: 8px; }
+        body.lecture-post .paper-container { width: min(1240px, calc(100% - 36px)); }
+        body.lecture-post .post-header { max-width: 700px; margin: 0 auto 24px; text-align: left; padding-bottom: 26px; }
+        body.lecture-post .post-header h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); line-height: 1.25; margin-bottom: 8px; }
         body.lecture-post .lecture-body > .part:first-child { margin-top: 0; padding-top: 0; }
 
         .lecture-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 178px;
-            grid-template-areas: "body toc";
-            gap: 0 104px;
+            grid-template-columns: minmax(0, 1fr) 700px minmax(0, 1fr);
+            grid-template-areas: ". body toc";
+            gap: 0;
             align-items: start;
         }
-        .lecture-body { grid-area: body; min-width: 0; }
+        .lecture-body { grid-area: body; min-width: 0; max-width: 700px; }
 
         .lecture-toc {
             grid-area: toc;
+            justify-self: end;
+            width: 178px;
             position: sticky;
             top: 96px;
             max-height: calc(100vh - 120px);
@@ -1195,7 +1198,7 @@
         body.lecture-post .lecture .widget { margin: 1.5em 0; }
         body.lecture-post .lecture .grid { margin: 1.2em 0; }
 
-        @media (max-width: 1080px) {
+        @media (max-width: 1180px) {
             .lecture-grid { display: block; }
             .lecture-toc {
                 grid-area: auto;
