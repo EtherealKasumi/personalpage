@@ -108,7 +108,7 @@
                 0 0 20px rgba(59, 110, 165, 0.16);
         }
         
-        .nav-links { display: flex; gap: 8px; transition: all 0.3s ease; }
+        .nav-links { display: flex; gap: 8px; transition: all 0.15s ease; }
         .nav-links a { color: var(--muted-color); text-decoration: none; padding: 8px 13px; font-size: 0.95rem; background-color: transparent; transition: color 0.035s linear, background-color 0.035s linear, box-shadow 0.04s linear; font-family: var(--ui-font); border-radius: 999px; }
         .nav-links a:hover { color: var(--ink-deep); background-color: var(--surface-soft); box-shadow: inset 5px 5px 10px rgba(15,48,79,0.11), inset -5px -5px 12px rgba(255,253,244,0.72); }
         .nav-links a.lang-switch { color: var(--lake-blue); font-weight: 800; }
@@ -794,9 +794,9 @@
                 0 16px 36px -18px rgba(15, 48, 79, 0),
                 0 2px 8px rgba(15, 48, 79, 0);
             transition:
-                height 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
-                padding 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
-                box-shadow 0.5s ease;
+                height 0.12s cubic-bezier(0.22, 0.61, 0.36, 1),
+                padding 0.12s cubic-bezier(0.22, 0.61, 0.36, 1),
+                box-shadow 0.12s ease;
         }
         .nav-pill::before {
             content: "";
@@ -807,7 +807,7 @@
             height: 1px;
             pointer-events: none;
             background: rgba(59, 110, 165, 0.16);
-            transition: opacity 0.45s ease;
+            transition: opacity 0.12s ease;
         }
         .top-nav[data-scrolled="true"] .nav-pill {
             height: 54px;
@@ -837,7 +837,7 @@
             -webkit-backdrop-filter: blur(1.2px) saturate(1.35);
             backdrop-filter: blur(1.2px) saturate(1.35);
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.12s ease;
         }
         .top-nav:not([data-liquid="ready"]) .nav-glass__frost {
             -webkit-backdrop-filter: blur(4.5px) saturate(1.4);
@@ -857,7 +857,7 @@
             inset: 0;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0) 52%);
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.12s ease;
         }
         .nav-glass__rim {
             inset: 0;
@@ -867,19 +867,19 @@
                 inset -2px -2px 0 -2px rgba(255, 253, 244, 0.4),
                 inset 0 -12px 20px -18px rgba(15, 48, 79, 0.26);
             opacity: 0;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.12s ease;
         }
         .top-nav[data-scrolled="true"] .nav-glass__frost,
         .top-nav[data-scrolled="true"] .nav-glass__rim,
         .top-nav[data-scrolled="true"] .nav-glass__sheen { opacity: 1; }
-        .top-nav[data-liquid="ready"][data-scrolled="true"] .nav-glass__liquid { opacity: 1; transition-duration: 0.55s; }
+        .top-nav[data-liquid="ready"][data-scrolled="true"] .nav-glass__liquid { opacity: 1; transition-duration: 0.12s; }
         .nav-pill > .nav-brand,
         .nav-pill > .nav-links,
         .nav-pill > .menu-toggle { position: relative; z-index: 1; }
-        .top-nav .nav-brand { font-size: clamp(2.1rem, 4vw, 2.8rem); transition: font-size 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        .top-nav .nav-brand { font-size: clamp(2.1rem, 4vw, 2.8rem); transition: font-size 0.12s cubic-bezier(0.22, 0.61, 0.36, 1); }
         .top-nav[data-scrolled="true"] .nav-brand { font-size: clamp(1.55rem, 2vw, 1.78rem); }
-        .top-nav .nav-links { gap: 4px; transition: gap 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
-        .top-nav .nav-links a { line-height: 1.25; transition: color 0.22s ease, background-color 0.22s ease, padding 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), font-size 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        .top-nav .nav-links { gap: 4px; transition: gap 0.12s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        .top-nav .nav-links a { line-height: 1.25; transition: color 0.12s ease, background-color 0.12s ease, padding 0.12s cubic-bezier(0.22, 0.61, 0.36, 1), font-size 0.12s cubic-bezier(0.22, 0.61, 0.36, 1); }
         .top-nav[data-scrolled="true"] .nav-links a { padding: 6px 9px; font-size: 0.88rem; font-weight: 500; color: rgba(15, 48, 79, 0.92); text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75); }
         .top-nav[data-scrolled="true"] .nav-links a:hover { color: var(--ink-deep); background: rgba(15, 48, 79, 0.075); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 1px 2px rgba(15, 48, 79, 0.06); }
         .top-nav[data-scrolled="true"] .nav-links a.lang-switch { color: var(--lake-blue); }
@@ -915,7 +915,195 @@
             .orbiting-objects { display: none; }
         }
 
-    </style>
+    
+        /* ===== 定义 / 定理块：淡绿与淡蓝（对齐首页面板） ===== */
+        .post-content .definition,
+        .post-content .theorem,
+        .post-content .corollary,
+        .post-content .example,
+        .post-content .insight {
+            margin: 1.8em 0;
+            padding: 16px 20px;
+            border-left: 3px solid transparent;
+            border-radius: 6px;
+        }
+        .post-content .theorem { background: var(--tone-mist); border-left-color: var(--lake-blue); }
+        .post-content .definition { background: var(--tone-sage); border-left-color: var(--accent-strong); }
+        .post-content .corollary { background: var(--tone-sage); border-left-color: var(--ink-olive); }
+        .post-content .example,
+        .post-content .insight { background: var(--tone-wheat); border-left-color: rgba(15, 48, 79, 0.2); }
+        .post-content .theorem::before,
+        .post-content .definition::before,
+        .post-content .corollary::before,
+        .post-content .example::before,
+        .post-content .insight::before { content: none; }
+        .post-content .theorem .box-title { color: #2f6798; }
+        .post-content .definition .box-title { color: var(--accent-strong); }
+        .post-content .corollary .box-title { color: var(--ink-olive); }
+        .post-content .example .box-title,
+        .post-content .insight .box-title { color: var(--muted-color); }
+        .post-content .definition > p,
+        .post-content .theorem > p,
+        .post-content .corollary > p,
+        .post-content .example > p,
+        .post-content .insight > p { margin: 0.55em 0; }
+
+        /* ===== 讲义组件（.lecture） ===== */
+        .lecture .contents {
+            margin: 2.2em 0 2.6em;
+            padding: 20px 0;
+            border-top: 1px solid rgba(15, 48, 79, 0.13);
+            border-bottom: 1px solid rgba(15, 48, 79, 0.13);
+        }
+        .lecture .contents-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 1em;
+        }
+        .lecture .contents-label {
+            margin: 0;
+            font-family: var(--ui-font);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted-color);
+        }
+        .lecture .contents-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 32px;
+            align-items: start;
+        }
+        .lecture .contents-col { display: flex; flex-direction: column; gap: 1.2em; }
+        .lecture .cg-title { margin: 0 0 0.3em; font-family: var(--ui-font); font-size: 0.78rem; color: var(--muted-color); }
+        .lecture .contents ul { margin: 0; padding: 0; list-style: none; }
+        .lecture .contents li { margin: 0; }
+        .lecture .contents a {
+            display: flex;
+            gap: 0.7em;
+            padding: 3px 0;
+            font-size: 0.92rem;
+            color: rgba(15, 48, 79, 0.85);
+            text-decoration: none;
+            border-bottom: 0;
+        }
+        .lecture .contents a:hover { color: var(--lake-blue); }
+        .lecture .contents .n {
+            min-width: 1.7em;
+            font-family: var(--ui-font);
+            font-size: 0.8rem;
+            color: rgba(15, 48, 79, 0.45);
+            font-variant-numeric: tabular-nums;
+        }
+        .lecture .btn-mini {
+            padding: 4px 10px;
+            font-family: var(--ui-font);
+            font-size: 0.78rem;
+            color: var(--muted-color);
+            background: transparent;
+            border: 1px solid rgba(15, 48, 79, 0.13);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .lecture .btn-mini:hover { color: var(--ink-deep); border-color: rgba(15, 48, 79, 0.3); }
+        .lecture .part { margin: 3em 0 0; padding-top: 1.2em; }
+        .lecture .part-kicker {
+            margin: 0 0 6px;
+            font-family: var(--ui-font);
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+        }
+        .lecture .part-title { margin: 0; font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
+        .lecture .section { margin-top: 2.4em; }
+        .lecture .section h3 { margin: 0 0 1em; font-size: 1.3rem; }
+        .lecture .section h3 .num {
+            margin-right: 0.5em;
+            color: rgba(15, 48, 79, 0.4);
+            font-family: var(--ui-font);
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+        .lecture .math { margin: 1.2em 0; padding: 1px 0; overflow-x: auto; overflow-y: hidden; }
+        .lecture details.proof-box { margin: 1.1em 0 1.5em; }
+        .lecture details.proof-box summary {
+            cursor: pointer;
+            list-style: none;
+            font-family: var(--ui-font);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--accent-strong);
+        }
+        .lecture details.proof-box summary::-webkit-details-marker { display: none; }
+        .lecture details.proof-box summary::before {
+            content: "";
+            display: inline-block;
+            width: 0;
+            height: 0;
+            margin-right: 7px;
+            border-left: 5px solid currentColor;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            vertical-align: 1px;
+            transition: transform 0.12s;
+        }
+        .lecture details.proof-box[open] summary::before { transform: rotate(90deg); }
+        .lecture details.proof-box > div {
+            margin-top: 0.7em;
+            padding-left: 16px;
+            border-left: 2px solid rgba(15, 48, 79, 0.15);
+            color: rgba(15, 48, 79, 0.82);
+            font-size: 0.97em;
+        }
+        .lecture .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 32px;
+            margin: 1.6em 0;
+        }
+        .lecture .mini { padding-bottom: 1em; }
+        .lecture .mini h4 { margin: 0 0 0.3em; font-family: var(--ui-font); font-size: 0.9rem; color: var(--ink-deep); }
+        .lecture .mini p { margin: 0 0 0.5em; font-size: 0.92em; }
+        .lecture .flow { margin: 1.8em 0; }
+        .lecture .flow-box {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 10px 16px;
+            border-left: 2px solid rgba(15, 48, 79, 0.18);
+            font-size: 0.92em;
+            line-height: 1.65;
+            text-align: center;
+        }
+        .lecture .flow-box.active { border-left-color: var(--lake-blue); background: var(--tone-mist); }
+        .lecture .flow-arrow { padding: 4px 0; text-align: center; color: rgba(15, 48, 79, 0.3); }
+        .lecture .small { font-family: var(--ui-font); font-size: 0.8rem; color: var(--muted-color); }
+        .lecture .figure { margin: 2em 0; text-align: center; }
+        .lecture .figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+        .lecture .figure-cap { margin: 0.7em auto 0; max-width: 520px; font-size: 0.82rem; line-height: 1.65; color: var(--muted-color); }
+        .lecture .table-wrap { margin: 1.6em 0; overflow-x: auto; }
+        .lecture .widget { margin: 2em 0; padding: 18px 20px; border: 1px solid rgba(15, 48, 79, 0.12); border-radius: 8px; }
+        .lecture .widget-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; }
+        .lecture .slider-row { margin-bottom: 0.9em; }
+        .lecture .slider-row label { display: flex; justify-content: space-between; margin-bottom: 3px; font-family: var(--ui-font); font-size: 0.8rem; color: var(--muted-color); }
+        .lecture .slider-row input[type="range"] { width: 100%; accent-color: var(--lake-blue); cursor: pointer; }
+        .lecture .stat-grid { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0.8em; }
+        .lecture .stat-card { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid rgba(15, 48, 79, 0.1); font-family: var(--ui-font); font-size: 0.78rem; }
+        .lecture .stat-card .k { color: var(--muted-color); }
+        .lecture .stat-card .v { font-family: var(--code-font); color: var(--ink-deep); }
+        .lecture .eq-banner { margin-top: 1em; padding-top: 0.7em; border-top: 1px solid rgba(15, 48, 79, 0.1); font-family: var(--code-font); font-size: 0.78rem; color: var(--muted-color); text-align: center; overflow-x: auto; }
+        .lecture .widget svg { width: 100%; max-width: 270px; height: auto; }
+        .lecture .note { font-size: 0.88em; color: var(--muted-color); border-top: 1px solid rgba(15, 48, 79, 0.1); padding-top: 0.8em; }
+        .lecture .box-title { margin: 0 0 0.35em; font-family: var(--ui-font); font-size: 0.95rem; font-weight: 700; color: var(--ink-deep); }
+        @media (max-width: 860px) {
+            .lecture .contents-grid { grid-template-columns: minmax(0, 1fr); }
+            .lecture .grid { grid-template-columns: minmax(0, 1fr); }
+            .lecture .widget-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+</style>
     {% if page.ref == "home" %}
     <link rel="stylesheet" href="{{ '/assets/css/easter-egg.css' | relative_url }}">
     {% endif %}
