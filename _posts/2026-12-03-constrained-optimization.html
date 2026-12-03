@@ -66,7 +66,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 
 \]
 </div>
-<p>其中 \(C\subseteq\mathbb R^n\) 为可行集。我们可以从以下四个互有侧重又彼此贯穿的角度来研究它：</p>
+<p>其中 \(C\subseteq\mathbb R^n\) 为可行集。可以从四个角度看它，四者各有侧重，也彼此牵连：</p>
 
 <div class="grid">
   <div class="mini">
@@ -93,7 +93,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 
 <div class="insight">
   <div class="box-title">一个基本认知</div>
-  KKT、FJ 条件和拉格朗日函数并不是同一件事的不同写法。KKT 与 FJ 刻画的是局部一阶最优性的乘子表示；而拉格朗日函数除了能导出 KKT 驻点方程，还独立承担着构造对偶问题、刻画鞍点和研究影子价格的任务。
+  KKT、FJ 条件和拉格朗日函数是三件不同的事。KKT 与 FJ 给出局部一阶最优性的乘子表示；拉格朗日函数既能导出 KKT 驻点方程，也用来构造对偶问题、刻画鞍点、讨论影子价格。
 </div>
 </section>
 
@@ -101,7 +101,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 <section class="section" id="s2">
 <h3><span class="num">02</span><span class="title">示性函数与 Fermat 原理</span></h3>
 
-<p>在变分分析与凸分析中，允许函数取值于 \(\mathbb R\cup\{+\infty\}\) 会带来很大的方便。利用扩展实值函数，我们可以把集合约束直接吸收到目标函数里。</p>
+<p>在变分分析与凸分析中，允许函数取值于 \(\mathbb R\cup\{+\infty\}\) 省去了不少麻烦。借助扩展实值函数，集合约束可以直接并进目标函数。</p>
 
 <div class="definition">
   <div class="box-title">定义 2.1 · 集合的示性函数（Indicator Function）</div>
@@ -180,7 +180,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   Fréchet Fermat 条件极其宽容：它不要求 \(F\) 是凸函数，也不要求 \(F\) 连续或下半连续，只要是有限值的局部极小点就一定成立。
 </div>
 
-<p>“次微分”一词在三种理论框架下指的对象并不相同，含义与前提对照如下。</p>
+<p>“次微分”在三种框架下指的对象并不相同，下面按含义和前提列出来：</p>
 <div class="table-wrap">
 <table>
 <tr><th>次微分类型</th><th>数学含义</th><th>典型前提</th></tr>
@@ -196,7 +196,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 <section class="section" id="s3">
 <h3><span class="num">03</span><span class="title">切锥与正则法锥</span></h3>
 
-<p>抽象的 \(0\in\widehat\partial(f+\delta_C)(x^*)\) 要落地为集合几何语言，核心在于把示性函数的次微分翻译成切锥与法锥。</p>
+<p>抽象的 \(0\in\widehat\partial(f+\delta_C)(x^*)\) 要落到集合几何上，只需把示性函数的次微分翻译成切锥与法锥。</p>
 
 <div class="definition">
   <div class="box-title">定义 3.1 · Bouligand 切锥</div>
@@ -242,7 +242,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   \]
 </div>
 
-<p>于是示性函数的次微分可以完全用几何对象表示出来。</p>
+<p>于是示性函数的次微分可以用几何对象写出来。</p>
 <div class="theorem">
   <div class="box-title">定理 3.1</div>
   对任意 \(x^*\in C\)（不要求 \(C\) 闭或凸），有
@@ -284,7 +284,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 <section class="section" id="s4">
 <h3><span class="num">04</span><span class="title">凸锥对偶、双极锥定理与 Moreau 分解</span></h3>
 
-<p>既然局部最优性落在了极锥 \(K^\circ\) 里，一个很自然的问题是：<strong>锥 \(K\) 与它的极锥 \(K^\circ\) 之间是什么关系？它们会把空间划分成互补的两半吗？</strong></p>
+<p>局部最优性落在了极锥 \(K^\circ\) 里。那么 \(K\) 与 \(K^\circ\) 是什么关系，它们是否把空间分成互补的两半？</p>
 
 <p>称非空集合 \(K\subseteq\mathbb R^n\) 为锥，如果 \(x\in K,\ t\geq0\implies tx\in K\)；若同时为凸集（即对非负线性组合封闭），则称为凸锥。</p>
 
@@ -299,7 +299,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   </div>
 </details>
 
-<p>然而，交集只有原点<strong>并不意味着并集就是全空间</strong>。例如取第一象限 \(K=\mathbb R_+^2=\{(x_1,x_2):x_1,x_2\geq0\}\)，其极锥是第三象限 \(K^\circ=\mathbb R_-^2\)，第二、四象限内部都不属于其中任何一个，即 \(K\cup K^\circ\neq\mathbb R^2\)。<strong>极性是一种几何对偶运算，而不是集合论的取补运算。</strong></p>
+<p>然而，交集只有原点<strong>并不意味着并集就是全空间</strong>。例如取第一象限 \(K=\mathbb R_+^2=\{(x_1,x_2):x_1,x_2\geq0\}\)，其极锥是第三象限 \(K^\circ=\mathbb R_-^2\)，第二、四象限内部都不属于其中任何一个，即 \(K\cup K^\circ\neq\mathbb R^2\)。<strong>极性来自几何对偶，和集合取补是两回事。</strong></p>
 
 <div class="figure">
 <svg viewBox="0 0 720 340" role="img" aria-label="一般锥、它的极锥，以及极锥向量给出的分离证书">
@@ -365,7 +365,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   
   \]
 </div>
-<p>也就是说，真正把整个空间一分为二的不交并分解是 \(\mathbb R^n=K\;\dot\cup\;\bigcup_{y\in K^\circ}\{b:\langle y,b\rangle>0\}\)。<strong>极锥里的向量并不是锥外的点本身，而是用来指认锥外之点的“分离证书”。</strong></p>
+<p>把空间分成两半的，是下面这个不交并分解： \(\mathbb R^n=K\;\dot\cup\;\bigcup_{y\in K^\circ}\{b:\langle y,b\rangle>0\}\)。<strong>极锥里的向量本身不是锥外的点，它的作用是指认锥外的点，像一份分离证书。</strong></p>
 
 <p>虽然 \(K\cup K^\circ\neq\mathbb R^n\)，但它们的 Minkowski 和却能恰好张满全空间，并且分解唯一、彼此正交。</p>
 
@@ -392,7 +392,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   </div>
 </details>
 
-<p>当 \(K\) 恰好是一个线性子空间 \(S\) 时，\(S^\circ=S^\perp\)，Moreau 分解就退化为线性代数中最熟悉的正交直和分解 \(\mathbb R^n=S\oplus S^\perp\)。而在一般闭凸锥上，投影映射通常是非线性的，却依然保留了正交分解的优美结构。</p>
+<p>当 \(K\) 恰好是一个线性子空间 \(S\) 时，\(S^\circ=S^\perp\)，Moreau 分解就退化为线性代数中最熟悉的正交直和分解 \(\mathbb R^n=S\oplus S^\perp\)。在一般闭凸锥上，投影通常是非线性的，正交分解却照样成立。</p>
 
 <div class="widget" id="moreauWidget">
   <div class="box-title">交互演示 · 闭凸锥 \(K=\mathbb R_+^2\) 与 \(K^\circ=\mathbb R_-^2\) 上的 Moreau 正交分解</div>
@@ -489,7 +489,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 <div class="figure-cap">图 4.2 · 负梯度在闭凸化切锥与正则法锥上的正交分解。</div>
 </div>
 
-<p>当 \(x^*\) 为局部极小点时，\(-\nabla f(x^*)\in\widehat N_C(x^*)\) 就等价于切向投影消失：\(P_K(-\nabla f(x^*))=0\)。反之，只要 \(p=P_K(-\nabla f(x^*))\neq0\)，利用正交性便有 \(\langle\nabla f(x^*),p\rangle=-\langle p+q,p\rangle=-\|p\|^2<0\)，这给出了闭凸化切锥中的一个下降方向（若 \(T_C(x^*)\) 本身是凸的，\(p\) 就是真实一阶可行下降方向；若 \(T_C(x^*)\) 非凸，虽然 \(p\) 未必属于 \(T_C(x^*)\)，但线性函数在取闭凸包时保持非负性，因而 \(T_C(x^*)\) 中仍必存在下降方向）。投影梯度法与梯度流正是这一分解的直接算法体现。</p>
+<p>当 \(x^*\) 为局部极小点时，\(-\nabla f(x^*)\in\widehat N_C(x^*)\) 就等价于切向投影消失：\(P_K(-\nabla f(x^*))=0\)。反之，只要 \(p=P_K(-\nabla f(x^*))\neq0\)，利用正交性便有 \(\langle\nabla f(x^*),p\rangle=-\langle p+q,p\rangle=-\|p\|^2<0\)，这给出了闭凸化切锥中的一个下降方向（若 \(T_C(x^*)\) 本身是凸的，\(p\) 就是真实一阶可行下降方向；若 \(T_C(x^*)\) 非凸，虽然 \(p\) 未必属于 \(T_C(x^*)\)，但线性函数在取闭凸包时保持非负性，因而 \(T_C(x^*)\) 中仍必存在下降方向）。投影梯度法与梯度流就是这一分解的算法形式。</p>
 </section>
 
 <div class="part">
@@ -546,14 +546,14 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   </div>
 </details>
 
-<p>反向包含却可能失败：例如 \(C=\{x:x^2\leq0\}=\{0\}\)，在 \(x^*=0\) 处真实切锥 \(T_C(0)=\{0\}\)，但 \(g'(0)=0\) 使线性化约束退化为 \(0\cdot d\leq0\)，导致 \(\mathcal L_C(0)=\mathbb R\)。约束一阶导数的退化，掩盖了可行集真实的几何形状，从而在 \(\mathcal L_C^\circ\) 与 \(T_C^\circ\) 之间撕开了一道缝隙。</p>
+<p>反向包含却可能失败：例如 \(C=\{x:x^2\leq0\}=\{0\}\)，在 \(x^*=0\) 处真实切锥 \(T_C(0)=\{0\}\)，但 \(g'(0)=0\) 使线性化约束退化为 \(0\cdot d\leq0\)，导致 \(\mathcal L_C(0)=\mathbb R\)。约束的一阶导数退化，可行集本来的形状被盖住，\(\mathcal L_C^\circ\) 与 \(T_C^\circ\) 就对不上了。</p>
 </section>
 
 <!-- SECTION 6 -->
 <section class="section" id="s6">
 <h3><span class="num">06</span><span class="title">Farkas、Gordan 与 Stiemke</span></h3>
 
-<p>线性化锥 \(\mathcal L_C(x^*)\) 是用线性不等式与等式描述的集合；而我们要写进最优性条件里的法锥 \(N_{\mathrm{lin}}(x^*)=\mathcal L_C(x^*)^\circ\)，则需要表示成约束梯度的加权组合。完成这两种表示转换的，正是线性不等式理论中的择一定理。</p>
+<p>线性化锥 \(\mathcal L_C(x^*)\) 是用线性不等式与等式描述的集合；而我们要写进最优性条件里的法锥 \(N_{\mathrm{lin}}(x^*)=\mathcal L_C(x^*)^\circ\)，则需要表示成约束梯度的加权组合。把这两种表示接起来的，是线性不等式理论里的择一定理。</p>
 
 <p>设 \(A=[a_1,\ldots,a_m]\in\mathbb R^{n\times m}\)，其列向量生成的有限生成凸锥记为 \(K=\operatorname{cone}\{a_1,\ldots,a_m\}=\{Ax:x\geq0\}=A\mathbb R_+^m\)（有限生成凸锥必为闭凸锥）。计算其极锥：</p>
 <div class="math">
@@ -564,7 +564,7 @@ y\in K^\circ
 \iff A^\top y\leq0.
 \]
 </div>
-<p>即 \((A\mathbb R_+^m)^\circ=\{y:A^\top y\leq0\}\)。可以看到，取极锥正好把<strong>生成向量表示（V-representation，\(K=\{Ax:x\geq0\}\)）</strong>转换为<strong>半空间表示（H-representation，\(K^\circ=\{y:A^\top y\leq0\}\)）</strong>。</p>
+<p>即 \((A\mathbb R_+^m)^\circ=\{y:A^\top y\leq0\}\)。取一次极锥，正好把<strong>生成向量表示（V-representation，\(K=\{Ax:x\geq0\}\)）</strong>转换为<strong>半空间表示（H-representation，\(K^\circ=\{y:A^\top y\leq0\}\)）</strong>。</p>
 
 <p>把闭凸锥择一定理（定理 4.2）直接套用到 \(K=A\mathbb R_+^m\) 上，立刻得到 Farkas 引理的择一形式：以下两个系统恰好有一个有解：</p>
 <div class="math">
@@ -579,7 +579,7 @@ y\in K^\circ
 </div>
 <p class="note">若将 \(y\) 替换为 \(-y\)，即得教材中另一种常见写法 \(A^\top y\geq0,\ b^\top y<0\)。系统 I 无解即 \(b\notin A\mathbb R_+^m\)，等价于存在极锥中的分离证书 \(y\in(A\mathbb R_+^m)^\circ\) 使 \(b^\top y>0\)。</p>
 
-<p>而在推导 KKT 条件时，最趁手的是下面这个<strong>极锥显式公式</strong>（Farkas 引理的另一副面孔），借用双极锥定理几行即可证毕：</p>
+<p>推导 KKT 条件时，用得最多的是下面这个<strong>极锥显式公式</strong>（Farkas 引理的另一副面孔），借用双极锥定理几行即可证毕：</p>
 
 <div class="theorem">
   <div class="box-title">定理 6.1 · Farkas 极锥公式</div>
@@ -623,7 +623,7 @@ y\in K^\circ
   </div>
 </details>
 
-<p class="note"><strong>细节提示：</strong>与 Farkas 不同，Gordan 定理不仅取决于生成的抽象凸锥 \(K\)，还取决于具体选取了哪些生成元。例如 \(\operatorname{cone}\{1\}=\operatorname{cone}\{1,0\}=\mathbb R_+\) 极锥相同，但前者的严格不等式 \(d<0\) 有解，后者因多出零行而要求 \(0\cdot d<0\) 从而无解。这正预示着它对“约束表示是否退化”高度敏感。</p>
+<p class="note"><strong>细节提示：</strong>与 Farkas 不同，Gordan 定理取决于生成的抽象凸锥 \(K\)，也取决于具体选了哪些生成元。例如 \(\operatorname{cone}\{1\}=\operatorname{cone}\{1,0\}=\mathbb R_+\) 极锥相同，但前者的严格不等式 \(d<0\) 有解，后者因多出零行而要求 \(0\cdot d<0\) 从而无解。可见它对“约束表示是否退化”很敏感。</p>
 
 <p>把严格不等式放宽为非负且不全为零，就得到第三个变体。</p>
 <div class="theorem">
@@ -673,14 +673,14 @@ y\in K^\circ
   <p><strong>4. 互补松弛条件（Complementary slackness）：</strong> \(\mu_i^* g_i(x^*)=0\)。</p>
 </div>
 
-<p>其几何推导至此已水到渠成：局部极小性给出 \(-\nabla f(x^*)\in T_C(x^*)^\circ\)。当条件保证真实法锥与线性化法锥相等（\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ\)）时，便有 \(-\nabla f(x^*)\in\mathcal L_C(x^*)^\circ\)。套用 Farkas 极锥公式（定理 6.1），立刻存在 \(\mu_i^*\geq0\ (i\in I(x^*))\) 与 \(\lambda_j^*\in\mathbb R\) 满足驻点方程；将非活跃约束的乘子补设为零，互补松弛自动成立。</p>
+<p>几何上的推导到这里就顺下来了：局部极小性给出 \(-\nabla f(x^*)\in T_C(x^*)^\circ\)。当条件保证真实法锥与线性化法锥相等（\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ\)）时，便有 \(-\nabla f(x^*)\in\mathcal L_C(x^*)^\circ\)。套用 Farkas 极锥公式（定理 6.1），立刻存在 \(\mu_i^*\geq0\ (i\in I(x^*))\) 与 \(\lambda_j^*\in\mathbb R\) 满足驻点方程；将非活跃约束的乘子补设为零，互补松弛自动成立。</p>
 </section>
 
 <!-- SECTION 8 -->
 <section class="section" id="s8">
 <h3><span class="num">08</span><span class="title">约束资格条件</span></h3>
 
-<p>约束资格条件（CQ）的任务，不是让 Fermat 原理成立，而是确保一阶线性化没有丢失可行集的关键几何信息，即保障 \(N_{\mathrm{lin}}(x^*)\) 足够覆盖 \(\widehat N_C(x^*)\)。</p>
+<p>约束资格条件（CQ）要保证的，是一阶线性化没丢掉可行集的关键几何信息，也就是让 \(N_{\mathrm{lin}}(x^*)\) 足够覆盖 \(\widehat N_C(x^*)\)。</p>
 
 <div class="definition">
   <div class="box-title">定义 8.1 · ACQ 与 GCQ</div>
@@ -688,7 +688,7 @@ y\in K^\circ
   <p>若真实法锥与线性化法锥相等：\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ\)，称满足 <strong>Guignard CQ（GCQ）</strong>。</p>
 </div>
 
-<p>为什么 GCQ 比 ACQ 弱却已经够用？利用<strong>双极锥定理</strong>对 GCQ 两边再取一次极锥，真相便一目了然：因为线性化锥 \(\mathcal L_C(x^*)\) 天生是闭凸锥，所以 \(\mathcal L_C(x^*)^{\circ\circ}=\mathcal L_C(x^*)\)，而 \(T_C(x^*)^{\circ\circ}=\overline{\operatorname{conv}}T_C(x^*)\)。由此立得一个深刻刻画：</p>
+<p>GCQ 比 ACQ 弱，为什么仍然够用？对 GCQ 两边各取一次极锥，用<strong>双极锥定理</strong>就清楚了：线性化锥 \(\mathcal L_C(x^*)\) 天生是闭凸锥，所以 \(\mathcal L_C(x^*)^{\circ\circ}=\mathcal L_C(x^*)\)，而 \(T_C(x^*)^{\circ\circ}=\overline{\operatorname{conv}}T_C(x^*)\)。于是得到：</p>
 <div class="math">
 \[
 
@@ -814,7 +814,7 @@ y\in K^\circ
 <section class="section" id="s10">
 <h3><span class="num">10</span><span class="title">FJ 与正则法锥</span></h3>
 
-<p>必须明确区分：FJ 条件并不是真实正则法锥 \(\widehat N_C(x^*)\) 的等价表示，而是一个允许约束梯度退化时脱身而出的齐次化条件。再看 \(\min x\ \text{s.t.}\ x^2\leq0\)，唯一可行点 \(x^*=0\) 处有：</p>
+<p>还要分清一点：FJ 条件不等于真实正则法锥 \(\widehat N_C(x^*)\) 的等价表示。它是个齐次化条件，约束梯度退化时也能写出来。再看 \(\min x\ \text{s.t.}\ x^2\leq0\)，唯一可行点 \(x^*=0\) 处有：</p>
 <div class="example">
   <div class="box-title">退化反例中的几何反差</div>
   \[
@@ -823,7 +823,7 @@ y\in K^\circ
   N_{\mathrm{lin}}(0)=\{0\}\quad(\text{无法表示 }-1).
   \]
 </div>
-<p>此时 KKT 方程 \(1+\mu\cdot 0=0\) 无解；但 FJ 只需取 \(\alpha=0,\ \mu=1\) 即可成立。甚至把目标函数换成 \(\min(-x)\) 或任意其他可微函数，同一组 \(\alpha=0,\ \mu=1\) 照样成立——它只报告了“约束梯度自身退化”，并未反映目标函数信息。一般而言 \(\mathrm{KKT}\implies\mathrm{FJ}\)；只有在 MFCQ 下才排除异常分支，使得 \(\mathrm{FJ}\implies\mathrm{KKT}\)。</p>
+<p>此时 KKT 方程 \(1+\mu\cdot 0=0\) 无解；但 FJ 只需取 \(\alpha=0,\ \mu=1\) 即可成立。甚至把目标函数换成 \(\min(-x)\) 或任意其他可微函数，同一组 \(\alpha=0,\ \mu=1\) 照样成立。它只说明“约束梯度自己退化了”，没有反映目标函数的任何信息。一般而言 \(\mathrm{KKT}\implies\mathrm{FJ}\)；只有在 MFCQ 下才排除异常分支，使得 \(\mathrm{FJ}\implies\mathrm{KKT}\)。</p>
 </section>
 
 <!-- SECTION 11 -->
@@ -834,7 +834,7 @@ y\in K^\circ
 <div class="math">\[(0,-1)\in\widehat N_S(x^*,t^*).\]</div>
 <p>若扩展空间满足相应的线性化法锥表示，将 \((0,-1)\) 写成 \((\nabla g_i,0)\)、\((\nabla h_j,0)\) 与 \((\nabla f,-1)\) 的组合：</p>
 <div class="math">\[(0,-1)=\sum_i\mu_i(\nabla g_i,0)+\sum_j\lambda_j(\nabla h_j,0)+\alpha(\nabla f,-1).\]</div>
-<p>末尾坐标 \(-1=-\alpha\) 直接强制 \(\alpha=1\)，前 \(n\) 个坐标随即给出 KKT。由此也可见，该法锥表示直接锁定的是 KKT，而非 FJ 的异常分支。</p>
+<p>末尾坐标 \(-1=-\alpha\) 直接强制 \(\alpha=1\)，前 \(n\) 个坐标随即给出 KKT。这个法锥表示锁定的是 KKT，FJ 的异常分支它管不到。</p>
 </section>
 
 <div class="part">
@@ -846,7 +846,7 @@ y\in K^\circ
 <section class="section" id="s12">
 <h3><span class="num">12</span><span class="title">拉格朗日函数与全局下界</span></h3>
 
-<p>局部最优性的推导并不一定非要经过拉格朗日函数，但它之所以是优化理论的基石，是因为它开启了<strong>全局对偶下界</strong>的构造。</p>
+<p>局部最优性的推导不必经过拉格朗日函数。它的地位来自另一件事：<strong>全局对偶下界</strong>要靠它来构造。</p>
 
 <p>考虑一般优化问题 \((P):\ p^*=\inf_{x\in C}f(x)\)。对任何可行点 \(x\in C\)，若取 \(\mu_i\geq0\) 和 \(\lambda_j\in\mathbb R\)，则恒有 \(\mu_i g_i(x)\leq0\) 与 \(\lambda_j h_j(x)=0\)。相加即得在一切可行点上成立的全局低估不等式：</p>
 <div class="math">\[L(x,\mu,\lambda):=f(x)+\sum_i\mu_i g_i(x)+\sum_j\lambda_j h_j(x)\leq f(x).\]</div>
@@ -875,7 +875,7 @@ y\in K^\circ
 </div>
 <p>当差值（对偶间隙）为零即 \(d^*=p^*\) 时，称<strong>强对偶成立</strong>。若原问题全局最优解 \(x^*\) 与对偶最优解 \((\mu^*,\lambda^*)\) 均存在且强对偶成立，则不等式链 \(f(x^*)=p^*=d^*=q(\mu^*,\lambda^*)\leq L(x^*,\mu^*,\lambda^*)\leq f(x^*)\) 被完全挤平，从而直接推出：</p>
 <div class="math">\[\mu_i^* g_i(x^*)=0,\qquad x^*\in\arg\min_x L(x,\mu^*,\lambda^*).\]</div>
-<p>在可微时，后者立刻给出 KKT 驻点方程 \(\nabla_x L(x^*,\mu^*,\lambda^*)=0\)——这是一条完全脱离切锥、纯粹从全局对偶推出 KKT 驻点的路线。</p>
+<p>在可微时，后者立刻给出 KKT 驻点方程 \(\nabla_x L(x^*,\mu^*,\lambda^*)=0\)这条路完全不碰切锥，单从全局对偶推出 KKT 驻点。</p>
 
 <div class="definition">
   <div class="box-title">定义 13.1 · 拉格朗日鞍点</div>
@@ -955,7 +955,7 @@ y\in K^\circ
 <section class="section" id="s17">
 <h3><span class="num">17</span><span class="title">理论总览与统一结构</span></h3>
 
-<p>站在凸锥对偶与变分分析的高处回望，整套优化理论其实由一张严密的逻辑网统一起来：</p>
+<p>把这些结果串起来看，整套理论是连成一片的：</p>
 
 <div class="flow">
   <div class="flow-box"><strong>凸锥对偶与分离基础</strong><br><span class="small">\(K^{\circ\circ}=\overline{\operatorname{conv}}K\) · 闭凸锥分离 · Moreau 正交分解 \(x=P_K(x)+P_{K^\circ}(x)\)</span></div>
@@ -986,10 +986,10 @@ y\in K^\circ
   </div>
 </div>
 
-<p>这些概念看似都在回答“最优性”，实际承担的分工并不相同。</p>
+<p>这些概念都在回答“最优性”，各自管的部分并不一样。</p>
 <div class="table-wrap">
 <table>
-<tr><th>概念 / 定理</th><th>在理论大厦中真正解决的问题</th></tr>
+<tr><th>概念 / 定理</th><th>在整套结构里解决的问题</th></tr>
 <tr><td>Indicator Function &amp; Fermat</td><td>把集合约束无损吸收进目标函数，建立无条件的一阶基准条件</td></tr>
 <tr><td>切锥与正则法锥</td><td>刻画真实可行方向与法向空间；借 Moreau 分解给出梯度切向/法向投影</td></tr>
 <tr><td>双极锥定理</td><td>确立闭凸锥的自反性，证明线性化锥与闭凸化切锥的等价关系（GCQ）</td></tr>
@@ -1022,7 +1022,7 @@ y\in K^\circ
   </div>
 </div>
 
-<p>如果打算从头读一遍，建议按下面的顺序推进。</p>
+<p>从头读一遍，可以按这个顺序：</p>
 <ol>
   <li>先脱离具体约束方程，建立切锥、极锥、正则法锥与 Indicator-Fermat 的直觉。</li>
   <li>吃透双极锥定理、闭凸锥分离判据以及 Moreau 正交分解，理解“极锥是分离证书而非补集”。</li>
