@@ -1,0 +1,1156 @@
+---
+layout: post
+title: "约束优化的几何、乘子与对偶理论"
+lang: zh
+excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 KKT、Fritz–John 与拉格朗日对偶。"
+---
+
+<div class="lecture">
+
+<nav class="contents" id="contents" aria-label="目录">
+  <div class="contents-head">
+    <p class="contents-label">目录</p>
+    <button class="btn-mini" id="toggleProofsBtn" type="button">展开全部证明</button>
+  </div>
+
+  <div class="contents-grid">
+    <div class="contents-col">
+      <div class="cg">
+        <p class="cg-title">第一部分 · 局部几何与凸锥基础</p>
+        <ul>
+          <li><a href="#s1"><span class="n">01</span>理论地图</a></li>
+          <li><a href="#s2"><span class="n">02</span>示性函数与 Fermat 原理</a></li>
+          <li><a href="#s3"><span class="n">03</span>切锥与正则法锥</a></li>
+          <li><a href="#s4"><span class="n">04</span>双极锥定理与 Moreau 分解</a></li>
+        </ul>
+      </div>
+
+      <div class="cg">
+        <p class="cg-title">第二部分 · 线性化、择一定理与乘子</p>
+        <ul>
+          <li><a href="#s5"><span class="n">05</span>线性化与真实几何的偏差</a></li>
+          <li><a href="#s6"><span class="n">06</span>Farkas、Gordan 与 Stiemke</a></li>
+          <li><a href="#s7"><span class="n">07</span>KKT 条件</a></li>
+          <li><a href="#s8"><span class="n">08</span>约束资格条件</a></li>
+          <li><a href="#s9"><span class="n">09</span>Fritz–John 条件</a></li>
+          <li><a href="#s10"><span class="n">10</span>FJ 与正则法锥</a></li>
+          <li><a href="#s11"><span class="n">11</span>扩展空间视角</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contents-col">
+      <div class="cg">
+        <p class="cg-title">第三部分 · 对偶、凸性与非光滑拓展</p>
+        <ul>
+          <li><a href="#s12"><span class="n">12</span>拉格朗日函数与全局下界</a></li>
+          <li><a href="#s13"><span class="n">13</span>弱对偶、强对偶与鞍点</a></li>
+          <li><a href="#s14"><span class="n">14</span>影子价格</a></li>
+          <li><a href="#s15"><span class="n">15</span>凸优化中的充分性</a></li>
+          <li><a href="#s16"><span class="n">16</span>非光滑推广与求和法则</a></li>
+          <li><a href="#s17"><span class="n">17</span>理论总览与统一结构</a></li>
+        </ul>
+      </div>
+
+      <div class="cg">
+        <ul>
+          <li><a href="#references"><span class="n">附</span>参考资料与建议学习路线</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="part">
+  <p class="part-kicker">第一部分</p>
+  <h2 class="part-title">局部几何与凸锥基础</h2>
+</div>
+
+<!-- SECTION 1 -->
+<section class="section" id="s1">
+<h3><span class="num">01</span><span class="title">理论地图</span></h3>
+
+<p>考虑一般的有限维约束优化问题：</p>
+<div class="math">
+\[
+
+\min_{x\in C}f(x),
+
+\]
+</div>
+<p>其中 \(C\subseteq\mathbb R^n\) 为可行集。我们可以从以下四个互有侧重又彼此贯穿的角度来研究它：</p>
+
+<div class="grid">
+  <div class="mini">
+    <h4>第一层：局部几何最优性</h4>
+    <p>刻画可行集在局部的形状，用切锥与正则法锥给出最一般的一阶条件。</p>
+    <div class="math">\[-\nabla f(x^*)\in T_C(x^*)^\circ\]</div>
+  </div>
+  <div class="mini">
+    <h4>第二层：凸锥与约束表示</h4>
+    <p>借助双极锥定理与择一定理，将抽象法向量表示为具体约束梯度的组合。</p>
+    <div class="math">\[-\nabla f(x^*)=\sum_i\mu_i\nabla g_i+\sum_j\lambda_j\nabla h_j\]</div>
+  </div>
+  <div class="mini">
+    <h4>第三层：全局对偶理论</h4>
+    <p>跳出局部邻域，用拉格朗日函数构造全局下界、对偶问题、鞍点与敏感性。</p>
+    <div class="math">\[\max_{\mu\geq0,\lambda}\inf_x L(x,\mu,\lambda)\]</div>
+  </div>
+  <div class="mini">
+    <h4>第四层：非光滑变分分析</h4>
+    <p>撤去可微假设后，用广义次微分与法锥工具研究一般优化与求和法则。</p>
+    <div class="math">\[0\in\widehat\partial(f+\delta_C)(x^*)\]</div>
+  </div>
+</div>
+
+<div class="insight">
+  <div class="box-title">一个基本认知</div>
+  KKT、FJ 条件和拉格朗日函数并不是同一件事的不同写法。KKT 与 FJ 刻画的是局部一阶最优性的乘子表示；而拉格朗日函数除了能导出 KKT 驻点方程，还独立承担着构造对偶问题、刻画鞍点和研究影子价格的任务。
+</div>
+</section>
+
+<!-- SECTION 2 -->
+<section class="section" id="s2">
+<h3><span class="num">02</span><span class="title">示性函数与 Fermat 原理</span></h3>
+
+<p>在变分分析与凸分析中，允许函数取值于 \(\mathbb R\cup\{+\infty\}\) 会带来很大的方便。利用扩展实值函数，我们可以把集合约束直接吸收到目标函数里。</p>
+
+<div class="definition">
+  <div class="box-title">定义 2.1 · 集合的示性函数（Indicator Function）</div>
+  对任意集合 \(C\subseteq\mathbb R^n\)，定义
+  <div class="math">
+  \[
+  \delta_C(x)=
+  \begin{cases}
+  0,&x\in C,\\
+  +\infty,&x\notin C.
+  \end{cases}
+  \]
+  </div>
+</div>
+
+<p>于是原问题 \(\min_{x\in C}f(x)\) 可以等价地写成形式上的无约束最小化问题：</p>
+<div class="math">
+\[
+
+\min_{x\in\mathbb R^n} F(x),\qquad F=f+\delta_C.
+
+\]
+</div>
+
+<div class="theorem">
+  <div class="box-title">定理 2.1 · 精确无约束化</div>
+  假设 \(C\neq\varnothing\)，且 \(f\) 在至少一个可行点处取有限值，则
+  \[
+  \inf_{x\in\mathbb R^n}(f+\delta_C)(x)=\inf_{x\in C}f(x),
+  \qquad
+  \arg\min_{\mathbb R^n}(f+\delta_C)=\arg\min_C f.
+  \]
+</div>
+<p>这一改写不要求 \(C\) 是凸集、闭集或光滑流形，它只是用 \(+\infty\) 把不可行区域屏蔽掉了。</p>
+
+<p>为了对不可微甚至不连续的扩展实值函数使用 Fermat 原理，将导数推广为 Fréchet 次微分。</p>
+
+<div class="definition">
+  <div class="box-title">定义 2.2 · Fréchet 次微分</div>
+  对满足 \(F(x^*)\in\mathbb R\) 的点 \(x^*\)，定义
+  \[
+  
+  \widehat\partial F(x^*)=
+  \left\{
+  v:
+  \liminf_{\substack{x\to x^*\\x\neq x^*}}
+  \frac{F(x)-F(x^*)-\langle v,x-x^*\rangle}{\|x-x^*\|}
+  \geq0
+  \right\},
+  
+  \]
+  其中的向量 \(v\) 称为 Fréchet 次梯度。
+</div>
+
+<p>直观而言，\(v\in\widehat\partial F(x^*)\) 表示 \(F(x)\geq F(x^*)+\langle v,x-x^*\rangle+o(\|x-x^*\|)\)，即 \(v\) 在 \(x^*\) 处提供了一个一阶渐近下界。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 2.2 · Fréchet Fermat 条件</div>
+  如果 \(x^*\) 是 \(F\) 的局部极小点且 \(F(x^*)\) 有限，那么
+  \[
+  0\in\widehat\partial F(x^*).
+  \]
+</div>
+
+<details class="proof-box" open>
+  <summary>证明（点击可折叠）</summary>
+  <div>
+    <p>因为 \(x^*\) 是局部极小点，在它足够小的一个邻域内恒有 \(F(x)-F(x^*)\geq0\)。只要 \(x\neq x^*\)，除以正数 \(\|x-x^*\|\) 依然非负，即 \(\frac{F(x)-F(x^*)}{\|x-x^*\|}\geq0\)。两边令 \(x\to x^*\) 取下极限，便得</p>
+    <div class="math">\[\liminf_{x\to x^*}\frac{F(x)-F(x^*)}{\|x-x^*\|}\geq0.\]</div>
+    <p>对照 Fréchet 次微分的定义，这恰好意味着 \(0\in\widehat\partial F(x^*)\)。证毕。</p>
+  </div>
+</details>
+
+<div class="insight">
+  <div class="box-title">一个很容易忽略的事实</div>
+  Fréchet Fermat 条件极其宽容：它不要求 \(F\) 是凸函数，也不要求 \(F\) 连续或下半连续，只要是有限值的局部极小点就一定成立。
+</div>
+
+<p>“次微分”一词在三种理论框架下指的对象并不相同，含义与前提对照如下。</p>
+<div class="table-wrap">
+<table>
+<tr><th>次微分类型</th><th>数学含义</th><th>典型前提</th></tr>
+<tr><td>Fréchet 次微分 \(\widehat\partial F\)</td><td>局部一阶渐近下界</td><td>无凸性要求，非常一般</td></tr>
+<tr><td>凸次微分 \(\partial_{\mathrm{cvx}}F\)</td><td>全局仿射支撑下界</td><td>凸函数（\(0\in\partial_{\mathrm{cvx}}F(x^*)\iff\) 全局极小）</td></tr>
+<tr><td>Mordukhovich 极限次微分 \(\partial F\)</td><td>Fréchet 次微分图闭包的极限</td><td>标准理论通常要求下半连续性</td></tr>
+</table>
+</div>
+<p class="note">其中凸次微分为 \(\partial_{\mathrm{cvx}}F(x^*)=\{v:F(x)\geq F(x^*)+\langle v,x-x^*\rangle,\ \forall x\}\)。若需要动用标准的下半连续凸函数理论，则需附加下半连续性；特别地，\(\delta_C\) 下半连续当且仅当 \(C\) 是闭集。</p>
+</section>
+
+<!-- SECTION 3 -->
+<section class="section" id="s3">
+<h3><span class="num">03</span><span class="title">切锥与正则法锥</span></h3>
+
+<p>抽象的 \(0\in\widehat\partial(f+\delta_C)(x^*)\) 要落地为集合几何语言，核心在于把示性函数的次微分翻译成切锥与法锥。</p>
+
+<div class="definition">
+  <div class="box-title">定义 3.1 · Bouligand 切锥</div>
+  给定 \(x^*\in C\)，定义集合 \(C\) 在 \(x^*\) 处的切锥为
+  \[
+  
+  T_C(x^*)=
+  \left\{
+  d:
+  \begin{array}{l}
+  \exists t_k>0,\ t_k\to0,\\
+  \exists x_k\in C,\ (x_k-x^*)/t_k\to d
+  \end{array}
+  \right\}.
+  
+  \]
+</div>
+<p>切锥收集了所有可以通过可行点列逼近出来的一阶极限方向，并不要求存在落在 \(C\) 内的光滑曲线。</p>
+
+<div class="definition">
+  <div class="box-title">定义 3.2 · 极锥与对偶锥的符号约定</div>
+  对任意集合 \(K\subseteq\mathbb R^n\)，定义其<strong>极锥（Polar Cone）</strong>为
+  \[
+  K^\circ=\{y:\langle y,x\rangle\leq0,\ \forall x\in K\}.
+  \]
+  部分教材使用非负内积定义<strong>对偶锥（Dual Cone）</strong>：\(K^*=\{y:\langle y,x\rangle\geq0,\ \forall x\in K\}\)。两者仅差一个负号：\(K^*=-K^\circ\)。本讲义统一采用非正内积的极锥约定。
+</div>
+
+<div class="definition">
+  <div class="box-title">定义 3.3 · Fréchet 正则法锥</div>
+  定义 \(C\) 在 \(x^*\) 处的 Fréchet 正则法锥为切锥的极锥：
+  \[
+  
+  \widehat N_C(x^*)=T_C(x^*)^\circ
+  =
+  \left\{
+  v:
+  \limsup_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}
+  \frac{\langle v,x-x^*\rangle}{\|x-x^*\|}
+  \leq0
+  \right\}.
+  
+  \]
+</div>
+
+<p>于是示性函数的次微分可以完全用几何对象表示出来。</p>
+<div class="theorem">
+  <div class="box-title">定理 3.1</div>
+  对任意 \(x^*\in C\)（不要求 \(C\) 闭或凸），有
+  \[
+  \widehat\partial\delta_C(x^*)=\widehat N_C(x^*)=T_C(x^*)^\circ.
+  \]
+</div>
+<details class="proof-box" open>
+  <summary>证明</summary>
+  <div>
+    <p>因为 \(x^*\in C\)，所以 \(\delta_C(x^*)=0\)。在次微分定义中，\(x\notin C\) 时 \(\delta_C(x)=+\infty\)，对下极限不构成约束，因此只需考察 \(x\in C\)：</p>
+    <div class="math">\[v\in\widehat\partial\delta_C(x^*)\iff \liminf_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}\frac{-\langle v,x-x^*\rangle}{\|x-x^*\|}\geq0 \iff \limsup_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}\frac{\langle v,x-x^*\rangle}{\|x-x^*\|}\leq0.\]</div>
+    <p>这恰好是 \(\widehat N_C(x^*)\) 的刻画。证毕。</p>
+  </div>
+</details>
+
+<div class="theorem">
+  <div class="box-title">定理 3.2 · 可微目标函数的精确求和公式与一阶几何条件</div>
+  若 \(f\) 在 \(x^*\) 处 Fréchet 可微，则
+  \[
+  \widehat\partial(f+\delta_C)(x^*)=\nabla f(x^*)+\widehat N_C(x^*).
+  \]
+  结合 Fermat 定理，\(x^*\) 为局部极小点时必有
+  \[
+  -\nabla f(x^*)\in\widehat N_C(x^*)=T_C(x^*)^\circ,
+  \qquad\text{即}\quad
+  \langle\nabla f(x^*),d\rangle\geq0,\quad\forall d\in T_C(x^*).
+  \]
+</div>
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p>利用 \(f(x)-f(x^*)=\langle\nabla f(x^*),x-x^*\rangle+o(\|x-x^*\|)\)，将高阶小量分离出次微分的下极限，便得 \(v\in\widehat\partial(f+\delta_C)(x^*)\iff v-\nabla f(x^*)\in\widehat\partial\delta_C(x^*)=\widehat N_C(x^*)\)。代入 \(v=0\) 即得一阶必要条件。证毕。</p>
+  </div>
+</details>
+</section>
+
+<!-- SECTION 4 -->
+<section class="section" id="s4">
+<h3><span class="num">04</span><span class="title">凸锥对偶、双极锥定理与 Moreau 分解</span></h3>
+
+<p>既然局部最优性落在了极锥 \(K^\circ\) 里，一个很自然的问题是：<strong>锥 \(K\) 与它的极锥 \(K^\circ\) 之间是什么关系？它们会把空间划分成互补的两半吗？</strong></p>
+
+<p>称非空集合 \(K\subseteq\mathbb R^n\) 为锥，如果 \(x\in K,\ t\geq0\implies tx\in K\)；若同时为凸集（即对非负线性组合封闭），则称为凸锥。</p>
+
+<div class="theorem">
+  <div class="box-title">命题 4.1</div>
+  对任意非空锥 \(K\)，总有 \(K\cap K^\circ=\{0\}\)。
+</div>
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p>若 \(x\in K\cap K^\circ\)，按极锥定义对任意 \(y\in K\) 有 \(\langle x,y\rangle\leq0\)；令 \(y=x\) 得 \(\|x\|^2\leq0\)，故 \(x=0\)。零向量显然同时属于两者。证毕。</p>
+  </div>
+</details>
+
+<p>然而，交集只有原点<strong>并不意味着并集就是全空间</strong>。例如取第一象限 \(K=\mathbb R_+^2=\{(x_1,x_2):x_1,x_2\geq0\}\)，其极锥是第三象限 \(K^\circ=\mathbb R_-^2\)，第二、四象限内部都不属于其中任何一个，即 \(K\cup K^\circ\neq\mathbb R^2\)。<strong>极性是一种几何对偶运算，而不是集合论的取补运算。</strong></p>
+
+<div class="figure">
+  <svg viewBox="0 0 640 230" width="600" aria-label="极锥与空间分离示意图">
+    <defs>
+      <marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#2f5a8c"/></marker>
+      <marker id="arrT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#157a74"/></marker>
+      <marker id="arrA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#9e641c"/></marker>
+    </defs>
+    <!-- Left panel: R+^2 and R-^2 -->
+    <g transform="translate(150,115)">
+      <rect x="0" y="-85" width="95" height="85" fill="#eaf6f3" opacity="0.9"/>
+      <rect x="-95" y="0" width="95" height="85" fill="#eef4fb" opacity="0.9"/>
+      <line x1="-110" y1="0" x2="110" y2="0" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="0" y1="95" x2="0" y2="-95" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3.5" fill="#1e293b"/>
+      <text x="48" y="-40" text-anchor="middle" font-size="13" fill="#157a74" font-weight="700">K = ℝ₊²</text>
+      <text x="-48" y="48" text-anchor="middle" font-size="13" fill="#2f5a8c" font-weight="700">K° = ℝ₋²</text>
+      <text x="-52" y="-42" text-anchor="middle" font-size="11" fill="#64748b">既不在 K</text>
+      <text x="-52" y="-26" text-anchor="middle" font-size="11" fill="#64748b">也不在 K°</text>
+      <text x="0" y="108" text-anchor="middle" font-size="11.5" fill="#475569">K ∩ K° = {0}，但 K ∪ K° ≠ ℝ²</text>
+    </g>
+    <!-- Right panel: Separating hyperplane -->
+    <g transform="translate(470,115)">
+      <polygon points="0,0 100,-35 80,-90" fill="#eaf6f3" stroke="#157a74" stroke-width="1.2"/>
+      <line x1="-110" y1="0" x2="110" y2="0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="-70" y1="70" x2="70" y2="-70" stroke="#2f5a8c" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <line x1="0" y1="0" x2="-48" y2="-48" stroke="#2f5a8c" stroke-width="2" marker-end="url(#arrB)"/>
+      <line x1="0" y1="0" x2="-82" y2="-12" stroke="#9e641c" stroke-width="2" marker-end="url(#arrA)"/>
+      <circle cx="0" cy="0" r="3" fill="#1e293b"/>
+      <text x="68" y="-52" font-size="12.5" fill="#157a74" font-weight="700">闭凸锥 K</text>
+      <text x="-54" y="-56" font-size="12" fill="#2f5a8c" font-weight="700">y ∈ K°</text>
+      <text x="-90" y="-20" font-size="12" fill="#9e641c" font-weight="700">b ∉ K</text>
+      <text x="48" y="-22" font-size="10.5" fill="#2f5a8c">⟨y, z⟩ = 0</text>
+      <text x="0" y="108" text-anchor="middle" font-size="11.5" fill="#475569">b ∉ K ⇔ ∃ y ∈ K°, ⟨y, b⟩ &gt; 0（分离证书）</text>
+    </g>
+  </svg>
+  <div class="figure-cap">图 4.1 · 左：锥与极锥并不构成空间的补集划分；右：极锥中的向量真正扮演着“分离证书”的角色。</div>
+</div>
+
+<p>只从定义取逻辑否定就能得到一个无需凸闭性的结论：对任意 \(K\) 与 \(y\)，要么 \(y\in K^\circ\)，要么 \(\exists x\in K\) 使 \(\langle y,x\rangle>0\)。而要反过来判定一个向量是否属于 \(K\)，则需要双极锥定理。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 4.1 · 双极锥定理（Bipolar Theorem）</div>
+  对任意非空锥 \(K\subseteq\mathbb R^n\)，有
+  \[
+  K^{\circ\circ}=\overline{\operatorname{conv}}K,
+  \]
+  其中 \(\operatorname{conv}K\) 为 \(K\) 的凸包，上横线表示闭包。特别地，若 \(K\) 是闭凸锥，则
+  \[
+  K^{\circ\circ}=K.
+  \]
+</div>
+
+<details class="proof-box" open>
+  <summary>证明（通过欧氏投影构造分离向量）</summary>
+  <div>
+    <p>先证 \(K\) 为闭凸锥的情形。由定义，\(x\in K\implies\langle x,y\rangle\leq0\ (\forall y\in K^\circ)\)，故 \(K\subseteq K^{\circ\circ}\)。</p>
+    <p>反过来，设 \(x\notin K\)。因为 \(K\) 是非空闭凸集，存在唯一最近点（欧氏投影）\(p=P_K(x)=\arg\min_{z\in K}\|x-z\|\)。令 \(q=x-p\neq0\)。对任意 \(z\in K\) 与 \(t\in[0,1]\)，凸性给出 \(p+t(z-p)\in K\)，故由 \(p\) 的最优性有 \(\|x-p-t(z-p)\|^2\geq\|x-p\|^2\)。展开得 \(-2t\langle q,z-p\rangle+t^2\|z-p\|^2\geq0\)，除以 \(2t\) 并令 \(t\to0^+\)，得 \(\langle q,z-p\rangle\leq0\)。</p>
+    <p>由于 \(K\) 是锥，分别代入 \(z=0\) 与 \(z=2p\) 立得 \(\langle q,p\rangle=0\)。于是对所有 \(z\in K\) 有 \(\langle q,z\rangle\leq0\)，说明 \(q\in K^\circ\)。但另一方面，</p>
+    <div class="math">\[\langle q,x\rangle=\langle q,p+q\rangle=\|q\|^2>0.\]</div>
+    <p>这表明 \(x\notin K^{\circ\circ}\)。由逆否命题得 \(K^{\circ\circ}\subseteq K\)，从而 \(K^{\circ\circ}=K\)。</p>
+    <p>对于一般非空锥 \(K\)，记 \(M=\overline{\operatorname{conv}}K\)。由于线性函数非正性在凸组合与极限下保持不变，故 \(M^\circ=K^\circ\)。而 \(M\) 是闭凸锥，故 \(K^{\circ\circ}=M^{\circ\circ}=M\)。证毕。</p>
+  </div>
+</details>
+
+<div class="theorem">
+  <div class="box-title">定理 4.2 · 闭凸锥的择一定理</div>
+  对任意闭凸锥 \(K\) 与向量 \(b\in\mathbb R^n\)，以下两个命题恰好有一个成立：
+  \[
+  
+  \begin{aligned}
+  \mathrm{I}:&\quad b\in K;\\
+  \mathrm{II}:&\quad \exists y\in K^\circ,\quad \langle y,b\rangle>0.
+  \end{aligned}
+  
+  \]
+</div>
+<p>也就是说，真正把整个空间一分为二的不交并分解是 \(\mathbb R^n=K\;\dot\cup\;\bigcup_{y\in K^\circ}\{b:\langle y,b\rangle>0\}\)。<strong>极锥里的向量并不是锥外的点本身，而是用来指认锥外之点的“分离证书”。</strong></p>
+
+<p>虽然 \(K\cup K^\circ\neq\mathbb R^n\)，但它们的 Minkowski 和却能恰好张满全空间，并且分解唯一、彼此正交。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 4.3 · Moreau 分解定理</div>
+  设 \(K\subseteq\mathbb R^n\) 是非空闭凸锥。对任意 \(x\in\mathbb R^n\)，存在唯一的一对向量 \(p,q\)，使得
+  \[
+  
+  x=p+q,\qquad p\in K,\quad q\in K^\circ,\quad \langle p,q\rangle=0.
+  
+  \]
+  而且这两个分量恰好就是到两个锥上的欧氏投影：\(p=P_K(x),\ q=P_{K^\circ}(x)\)，即
+  \[
+  x=P_K(x)+P_{K^\circ}(x),\qquad P_K(x)\perp P_{K^\circ}(x).
+  \]
+</div>
+
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p>令 \(p=P_K(x)\)、\(q=x-p\)。在双极锥定理的证明中我们已经证得 \(p\in K,\ q\in K^\circ\) 且 \(\langle p,q\rangle=0\)。下面验证 \(q=P_{K^\circ}(x)\)：对任意 \(w\in K^\circ\)，因为 \(p\in K\)，有 \(\langle p,w\rangle\leq0\)，再结合 \(p\perp q\) 得 \(\langle x-q,w-q\rangle=\langle p,w-q\rangle=\langle p,w\rangle\leq0\)。于是</p>
+    <div class="math">\[\|x-w\|^2=\|x-q\|^2+\|w-q\|^2-2\langle x-q,w-q\rangle\geq\|x-q\|^2,\]</div>
+    <p>说明 \(q=P_{K^\circ}(x)\)。最后证唯一性：若另有分解 \(x=u+v\) 满足 \(u\in K,\ v\in K^\circ,\ u\perp v\)，则对任意 \(z\in K\) 有 \(\langle x-u,z-u\rangle=\langle v,z-u\rangle\leq0\)，同上展开立得 \(u=P_K(x)=p\)，从而 \(v=q\)。证毕。</p>
+  </div>
+</details>
+
+<p>当 \(K\) 恰好是一个线性子空间 \(S\) 时，\(S^\circ=S^\perp\)，Moreau 分解就退化为线性代数中最熟悉的正交直和分解 \(\mathbb R^n=S\oplus S^\perp\)。而在一般闭凸锥上，投影映射通常是非线性的，却依然保留了正交分解的优美结构。</p>
+
+<div class="widget" id="moreauWidget">
+  <div class="box-title">交互演示 · 闭凸锥 \(K=\mathbb R_+^2\) 与 \(K^\circ=\mathbb R_-^2\) 上的 Moreau 正交分解</div>
+  <div class="widget-grid">
+    <div>
+      <div class="slider-row">
+        <label><span>原始分量 \(x_1\)</span><span id="valX1">2.0</span></label>
+        <input type="range" id="rangeX1" min="-3" max="3" step="0.1" value="2.0">
+      </div>
+      <div class="slider-row">
+        <label><span>原始分量 \(x_2\)</span><span id="valX2">-1.5</span></label>
+        <input type="range" id="rangeX2" min="-3" max="3" step="0.1" value="-1.5">
+      </div>
+      <button class="btn-mini" id="resetMoreau" type="button">重置为 (2.0, -1.5)</button>
+      <div class="stat-grid">
+        <div class="stat-card"><span class="k">投影 p = P_K(x)</span><span class="v" id="outP">(2.0, 0.0)</span></div>
+        <div class="stat-card"><span class="k">投影 q = P_K°(x)</span><span class="v" id="outQ">(0.0, -1.5)</span></div>
+        <div class="stat-card"><span class="k">正交性 pᵀq</span><span class="v" id="outDot">0.00</span></div>
+        <div class="stat-card"><span class="k">范数关系 ‖x‖²=‖p‖²+‖q‖²</span><span class="v" id="outNorm">6.25</span></div>
+      </div>
+    </div>
+    <div>
+      <svg id="moreauSvg" viewBox="-160 -160 320 320" width="290" aria-label="Moreau 正交分解交互图">
+        <defs>
+          <marker id="mArrX" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#1e293b"/></marker>
+          <marker id="mArrP" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#157a74"/></marker>
+          <marker id="mArrQ" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#2f5a8c"/></marker>
+        </defs>
+        <rect x="0" y="-150" width="150" height="150" fill="#eaf6f3"/>
+        <rect x="-150" y="0" width="150" height="150" fill="#eef4fb"/>
+        <line x1="-150" y1="0" x2="150" y2="0" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="0" y1="-150" x2="0" y2="150" stroke="#94a3b8" stroke-width="1"/>
+        <text x="112" y="-128" font-size="12" fill="#157a74" font-weight="700">K = ℝ₊²</text>
+        <text x="-138" y="136" font-size="12" fill="#2f5a8c" font-weight="700">K° = ℝ₋²</text>
+        <line id="svgDash1" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+        <line id="svgDash2" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+        <line id="svgVecP" x1="0" y1="0" stroke="#157a74" stroke-width="2.6" marker-end="url(#mArrP)"/>
+        <line id="svgVecQ" x1="0" y1="0" stroke="#2f5a8c" stroke-width="2.6" marker-end="url(#mArrQ)"/>
+        <line id="svgVecX" x1="0" y1="0" stroke="#1e293b" stroke-width="2.4" marker-end="url(#mArrX)"/>
+        <text id="lblX" font-size="12" font-weight="700" fill="#1e293b">x</text>
+        <text id="lblP" font-size="12" font-weight="700" fill="#157a74">p</text>
+        <text id="lblQ" font-size="12" font-weight="700" fill="#2f5a8c">q</text>
+      </svg>
+    </div>
+  </div>
+  <div class="eq-banner" id="outEq">(2.0, -1.5) = (2.0, 0.0) + (0.0, -1.5)</div>
+</div>
+
+<p>回到一般的约束集 \(C\) 与点 \(x^*\in C\)。令 \(K=\overline{\operatorname{conv}}T_C(x^*)\)，因为取闭凸包不改极锥，所以 \(K^\circ=T_C(x^*)^\circ=\widehat N_C(x^*)\)。依据 Moreau 分解，目标函数的负梯度可以唯一地正交拆分为切向与法向两部分：</p>
+<div class="math">
+\[
+
+-\nabla f(x^*)
+=
+\underbrace{P_K(-\nabla f(x^*))}_{\text{切向分量}}
++
+\underbrace{P_{\widehat N_C(x^*)}(-\nabla f(x^*))}_{\text{法向分量}}.
+
+\]
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 460 190" width="440" aria-label="负梯度的切向与法向分解">
+    <defs>
+      <marker id="gArrInk" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#1e293b"/></marker>
+      <marker id="gArrT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#157a74"/></marker>
+      <marker id="gArrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#2f5a8c"/></marker>
+    </defs>
+    <path d="M 40,145 Q 220,75 410,140 L 410,175 L 40,175 Z" fill="#eef4fb"/>
+    <path d="M 40,145 Q 220,75 410,140" fill="none" stroke="#475569" stroke-width="2"/>
+    <line x1="70" y1="110" x2="380" y2="110" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <circle cx="225" cy="110" r="3.5" fill="#1e293b"/>
+    <line x1="225" y1="110" x2="325" y2="110" stroke="#157a74" stroke-width="2.4" marker-end="url(#gArrT)"/>
+    <line x1="225" y1="110" x2="225" y2="35" stroke="#2f5a8c" stroke-width="2.4" marker-end="url(#gArrB)"/>
+    <line x1="225" y1="110" x2="325" y2="35" stroke="#1e293b" stroke-width="2.2" marker-end="url(#gArrInk)"/>
+    <line x1="325" y1="110" x2="325" y2="35" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+    <line x1="225" y1="35" x2="325" y2="35" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+    <rect x="225" y="100" width="10" height="10" fill="none" stroke="#64748b" stroke-width="1"/>
+    <text x="218" y="128" font-size="12" fill="#1e293b" font-weight="700">x*</text>
+    <text x="330" y="34" font-size="12" fill="#1e293b" font-weight="700">-∇f(x*)</text>
+    <text x="332" y="114" font-size="12" fill="#157a74" font-weight="700">P_K(-∇f)</text>
+    <text x="155" y="42" font-size="12" fill="#2f5a8c" font-weight="700">P_{N̂}(-∇f)</text>
+    <text x="105" y="155" font-size="12" fill="#475569">可行集 C</text>
+  </svg>
+  <div class="figure-cap">图 4.2 · 负梯度在闭凸化切锥与正则法锥上的正交分解。</div>
+</div>
+
+<p>当 \(x^*\) 为局部极小点时，\(-\nabla f(x^*)\in\widehat N_C(x^*)\) 就等价于切向投影消失：\(P_K(-\nabla f(x^*))=0\)。反之，只要 \(p=P_K(-\nabla f(x^*))\neq0\)，利用正交性便有 \(\langle\nabla f(x^*),p\rangle=-\langle p+q,p\rangle=-\|p\|^2<0\)，这给出了闭凸化切锥中的一个下降方向（若 \(T_C(x^*)\) 本身是凸的，\(p\) 就是真实一阶可行下降方向；若 \(T_C(x^*)\) 非凸，虽然 \(p\) 未必属于 \(T_C(x^*)\)，但线性函数在取闭凸包时保持非负性，因而 \(T_C(x^*)\) 中仍必存在下降方向）。投影梯度法与梯度流正是这一分解的直接算法体现。</p>
+</section>
+
+<div class="part">
+  <p class="part-kicker">第二部分</p>
+  <h2 class="part-title">线性化、择一定理与乘子</h2>
+</div>
+
+<!-- SECTION 5 -->
+<section class="section" id="s5">
+<h3><span class="num">05</span><span class="title">线性化与真实几何的偏差</span></h3>
+
+<p>现实中的可行集 \(C\) 通常由有限个光滑等式与不等式约束给出：</p>
+<div class="math">
+\[
+\begin{aligned}
+\min_x\quad &f(x)\\
+\mathrm{s.t.}\quad
+&g_i(x)\leq0,\quad i=1,\ldots,m,\\
+&h_j(x)=0,\quad j=1,\ldots,p.
+\end{aligned}
+\]
+</div>
+
+<p>设 \(x^*\) 可行，定义活跃不等式指标集 \(I(x^*)=\{i:g_i(x^*)=0\}\)。非活跃约束满足 \(g_i(x^*)<0\)，由连续性在局部不构成运动限制。把约束在 \(x^*\) 处做一阶线性化，得到<strong>线性化锥</strong>：</p>
+
+<div class="definition">
+  <div class="box-title">定义 5.1 · 线性化锥</div>
+  \[
+  
+  \mathcal L_C(x^*)=
+  \left\{
+  d:
+  \begin{array}{ll}
+  \nabla g_i(x^*)^\top d\leq0, & i\in I(x^*),\\
+  \nabla h_j(x^*)^\top d=0, & j=1,\ldots,p
+  \end{array}
+  \right\}.
+  
+  \]
+</div>
+
+<div class="theorem">
+  <div class="box-title">定理 5.1</div>
+  若约束函数在 \(x^*\) 处可微，则 \(T_C(x^*)\subseteq\mathcal L_C(x^*)\)。取极锥后包含方向反转：
+  \[
+  N_{\mathrm{lin}}(x^*):=\mathcal L_C(x^*)^\circ\subseteq T_C(x^*)^\circ=\widehat N_C(x^*).
+  \]
+</div>
+
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p>取 \(d\in T_C(x^*)\)，存在 \(x_k\in C,\ t_k\to0^+\) 使 \((x_k-x^*)/t_k\to d\)。对活跃约束 \(i\in I(x^*)\)，因 \(g_i(x_k)\leq0=g_i(x^*)\)，故 \((g_i(x_k)-g_i(x^*))/t_k\leq0\)，取极限得 \(\nabla g_i(x^*)^\top d\leq0\)。对等式约束同理有 \(\nabla h_j(x^*)^\top d=0\)，故 \(d\in\mathcal L_C(x^*)\)。证毕。</p>
+  </div>
+</details>
+
+<p>反向包含却可能失败：例如 \(C=\{x:x^2\leq0\}=\{0\}\)，在 \(x^*=0\) 处真实切锥 \(T_C(0)=\{0\}\)，但 \(g'(0)=0\) 使线性化约束退化为 \(0\cdot d\leq0\)，导致 \(\mathcal L_C(0)=\mathbb R\)。约束一阶导数的退化，掩盖了可行集真实的几何形状，从而在 \(\mathcal L_C^\circ\) 与 \(T_C^\circ\) 之间撕开了一道缝隙。</p>
+</section>
+
+<!-- SECTION 6 -->
+<section class="section" id="s6">
+<h3><span class="num">06</span><span class="title">Farkas、Gordan 与 Stiemke</span></h3>
+
+<p>线性化锥 \(\mathcal L_C(x^*)\) 是用线性不等式与等式描述的集合；而我们要写进最优性条件里的法锥 \(N_{\mathrm{lin}}(x^*)=\mathcal L_C(x^*)^\circ\)，则需要表示成约束梯度的加权组合。完成这两种表示转换的，正是线性不等式理论中的择一定理。</p>
+
+<p>设 \(A=[a_1,\ldots,a_m]\in\mathbb R^{n\times m}\)，其列向量生成的有限生成凸锥记为 \(K=\operatorname{cone}\{a_1,\ldots,a_m\}=\{Ax:x\geq0\}=A\mathbb R_+^m\)（有限生成凸锥必为闭凸锥）。计算其极锥：</p>
+<div class="math">
+\[
+y\in K^\circ
+\iff y^\top Ax\leq0,\ \forall x\geq0
+\iff (A^\top y)^\top x\leq0,\ \forall x\geq0
+\iff A^\top y\leq0.
+\]
+</div>
+<p>即 \((A\mathbb R_+^m)^\circ=\{y:A^\top y\leq0\}\)。可以看到，取极锥正好把<strong>生成向量表示（V-representation，\(K=\{Ax:x\geq0\}\)）</strong>转换为<strong>半空间表示（H-representation，\(K^\circ=\{y:A^\top y\leq0\}\)）</strong>。</p>
+
+<p>把闭凸锥择一定理（定理 4.2）直接套用到 \(K=A\mathbb R_+^m\) 上，立刻得到 Farkas 引理的择一形式：以下两个系统恰好有一个有解：</p>
+<div class="math">
+\[
+
+\begin{array}{ll}
+\mathrm{I}:& Ax=b,\quad x\geq0;\\[3pt]
+\mathrm{II}:& A^\top y\leq0,\quad b^\top y>0.
+\end{array}
+
+\]
+</div>
+<p class="note">若将 \(y\) 替换为 \(-y\)，即得教材中另一种常见写法 \(A^\top y\geq0,\ b^\top y<0\)。系统 I 无解即 \(b\notin A\mathbb R_+^m\)，等价于存在极锥中的分离证书 \(y\in(A\mathbb R_+^m)^\circ\) 使 \(b^\top y>0\)。</p>
+
+<p>而在推导 KKT 条件时，最趁手的是下面这个<strong>极锥显式公式</strong>（Farkas 引理的另一副面孔），借用双极锥定理几行即可证毕：</p>
+
+<div class="theorem">
+  <div class="box-title">定理 6.1 · Farkas 极锥公式</div>
+  设 \(C=\{d:Ad\leq0,\ Bd=0\}\)，则
+  \[
+  
+  C^\circ=\{A^\top\mu+B^\top\lambda:\mu\geq0,\ \lambda\in\mathbb R^p\}.
+  
+  \]
+</div>
+
+<details class="proof-box" open>
+  <summary>证明（利用双极锥定理的极简推导）</summary>
+  <div>
+    <p>记 \(M=\{A^\top\mu+B^\top\lambda:\mu\geq0\}\)。因自由乘子 \(\lambda\) 可拆为两个非负向量之差，\(M\) 是有限生成凸锥，因而是闭凸锥。计算其极锥：</p>
+    <div class="math">\[d\in M^\circ \iff \mu^\top Ad+\lambda^\top Bd\leq0,\ \forall \mu\geq0,\ \forall\lambda.\]</div>
+    <p>先取 \(\lambda=0\) 得 \(Ad\leq0\)；再取 \(\mu=0\) 并令 \(\lambda\) 取任意正负值，迫使 \(Bd=0\)。反之亦然，故 \(M^\circ=C\)。两边再取极锥并由双极锥定理，立得 \(C^\circ=M^{\circ\circ}=M\)。证毕。</p>
+  </div>
+</details>
+
+<p>在 Fritz–John 条件中，我们需要判断何时存在方向让所有线性函数同时<strong>严格</strong>下降。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 6.2 · Gordan 定理</div>
+  设 \(A\in\mathbb R^{m\times n}\)（\(m\geq1\)），其行向量为 \(a_1^\top,\ldots,a_m^\top\)。以下两系统恰好有一个有解：
+  \[
+  
+  \begin{array}{ll}
+  \mathrm{I}:& Ad<0;\\[3pt]
+  \mathrm{II}:& A^\top\mu=0,\quad \mu\geq0,\quad\mu\neq0.
+  \end{array}
+  
+  \]
+</div>
+
+<details class="proof-box">
+  <summary>证明（凸包分离视角）</summary>
+  <div>
+    <p>令凸包 \(Q=\operatorname{conv}\{a_1,\ldots,a_m\}=\{\sum_i\mu_i a_i:\mu_i\geq0,\ \sum_i\mu_i=1\}\)。由于非零非负向量均可归一化，系统 II 有解等价于 \(0\in Q\)。若 \(0\in Q\)，不可能存在 \(Ad<0\)（否则 \(0=\mu^\top Ad<0\) 矛盾）。</p>
+    <p>若 \(0\notin Q\)，因 \(Q\) 是紧凸集，取距离原点最近点 \(q=P_Q(0)\neq0\)。由投影最优性 \(\langle q,z-q\rangle\geq0\ (\forall z\in Q)\)，取 \(z=a_i\) 得 \(\langle q,a_i\rangle\geq\|q\|^2>0\)。令 \(d=-q\)，便有 \(\langle a_i,d\rangle\leq-\|q\|^2<0\)，即系统 I 有解。证毕。</p>
+  </div>
+</details>
+
+<p class="note"><strong>细节提示：</strong>与 Farkas 不同，Gordan 定理不仅取决于生成的抽象凸锥 \(K\)，还取决于具体选取了哪些生成元。例如 \(\operatorname{cone}\{1\}=\operatorname{cone}\{1,0\}=\mathbb R_+\) 极锥相同，但前者的严格不等式 \(d<0\) 有解，后者因多出零行而要求 \(0\cdot d<0\) 从而无解。这正预示着它对“约束表示是否退化”高度敏感。</p>
+
+<p>把严格不等式放宽为非负且不全为零，就得到第三个变体。</p>
+<div class="theorem">
+  <div class="box-title">定理 6.3 · Stiemke 定理</div>
+  设 \(A\in\mathbb R^{m\times n}\)（\(m\geq1\)）。以下两个系统恰好有一个有解：
+  \[
+  
+  \begin{array}{ll}
+  \mathrm{I}:& Ad\geq0,\quad Ad\neq0;\\[3pt]
+  \mathrm{II}:& A^\top\mu=0,\quad \mu>0.
+  \end{array}
+  
+  \]
+</div>
+
+<details class="proof-box">
+  <summary>证明（子空间与标准单纯形分离）</summary>
+  <div>
+    <p>令子空间 \(S=\operatorname{range}(A)=\{Ad:d\in\mathbb R^n\}\)，标准单纯形 \(\Delta=\{z\in\mathbb R^m:z\geq0,\ \mathbf1^\top z=1\}\)。系统 I 有解等价于 \(S\cap\Delta\neq\varnothing\)（且此时系统 II 必无解，否则 \(0=\mu^\top Ad>0\)）。</p>
+    <p>若 \(S\cap\Delta=\varnothing\)，因 \(S\) 闭而 \(\Delta\) 紧凸，存在最近点对 \(z^*\in\Delta,\ s^*\in S\)。令 \(q=z^*-s^*\neq0\)，因 \(s^*\) 是 \(z^*\) 在 \(S\) 上的投影，故 \(q\in S^\perp\)，即 \(A^\top q=0\)。再由 \(z^*\) 是 \(s^*\) 在 \(\Delta\) 上的最近点，投影最优性给出 \(\langle q,z-z^*\rangle\geq0\ (\forall z\in\Delta)\)。结合 \(q\perp s^*\) 得 \(\langle q,z^*\rangle=\|q\|^2\)，从而对所有 \(z\in\Delta\) 有 \(\langle q,z\rangle\geq\|q\|^2>0\)。取标准基向量 \(z=e_i\)，立得 \(q_i\geq\|q\|^2>0\)，即 \(q>0\)。证毕。</p>
+  </div>
+</details>
+
+<p>三者之间的差别，集中在不等号方向与乘子的正性上。</p>
+
+<div class="table-wrap">
+<table>
+<tr><th>择一定理</th><th>原始系统</th><th>对偶系统（不可行性证书）</th><th>几何/优化角色</th></tr>
+<tr><td>Farkas</td><td>\(Ax=b,\ x\geq0\)</td><td>\(A^\top y\leq0,\ b^\top y>0\)</td><td>闭凸锥成员资格与 KKT 法锥表示</td></tr>
+<tr><td>Gordan</td><td>\(Ad<0\)</td><td>\(A^\top\mu=0,\ \mu\geq0,\ \mu\neq0\)</td><td>严格可行性与 FJ 异常乘子</td></tr>
+<tr><td>Stiemke</td><td>\(Ad\geq0,\ Ad\neq0\)</td><td>\(A^\top\mu=0,\ \mu>0\)</td><td>严格正乘子与非负非平凡方向</td></tr>
+</table>
+</div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="section" id="s7">
+<h3><span class="num">07</span><span class="title">KKT 条件</span></h3>
+
+<p>记拉格朗日函数为 \(L(x,\mu,\lambda)=f(x)+\sum_i\mu_i g_i(x)+\sum_j\lambda_j h_j(x)\)。经典的 KKT 条件包含四部分：</p>
+
+<div class="theorem">
+  <div class="box-title">KKT 条件</div>
+  <p><strong>1. 驻点条件（Stationarity）：</strong> \(\nabla f(x^*)+\sum_i\mu_i^*\nabla g_i(x^*)+\sum_j\lambda_j^*\nabla h_j(x^*)=0\)；</p>
+  <p><strong>2. 原始可行性（Primal feasibility）：</strong> \(g_i(x^*)\leq0,\quad h_j(x^*)=0\)；</p>
+  <p><strong>3. 对偶可行性（Dual feasibility）：</strong> \(\mu_i^*\geq0\)；</p>
+  <p><strong>4. 互补松弛条件（Complementary slackness）：</strong> \(\mu_i^* g_i(x^*)=0\)。</p>
+</div>
+
+<p>其几何推导至此已水到渠成：局部极小性给出 \(-\nabla f(x^*)\in T_C(x^*)^\circ\)。当条件保证真实法锥与线性化法锥相等（\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ\)）时，便有 \(-\nabla f(x^*)\in\mathcal L_C(x^*)^\circ\)。套用 Farkas 极锥公式（定理 6.1），立刻存在 \(\mu_i^*\geq0\ (i\in I(x^*))\) 与 \(\lambda_j^*\in\mathbb R\) 满足驻点方程；将非活跃约束的乘子补设为零，互补松弛自动成立。</p>
+</section>
+
+<!-- SECTION 8 -->
+<section class="section" id="s8">
+<h3><span class="num">08</span><span class="title">约束资格条件</span></h3>
+
+<p>约束资格条件（CQ）的任务，不是让 Fermat 原理成立，而是确保一阶线性化没有丢失可行集的关键几何信息，即保障 \(N_{\mathrm{lin}}(x^*)\) 足够覆盖 \(\widehat N_C(x^*)\)。</p>
+
+<div class="definition">
+  <div class="box-title">定义 8.1 · ACQ 与 GCQ</div>
+  <p>若真实切锥与线性化锥相等：\(T_C(x^*)=\mathcal L_C(x^*)\)，称满足 <strong>Abadie CQ（ACQ）</strong>。</p>
+  <p>若真实法锥与线性化法锥相等：\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ\)，称满足 <strong>Guignard CQ（GCQ）</strong>。</p>
+</div>
+
+<p>为什么 GCQ 比 ACQ 弱却已经够用？利用<strong>双极锥定理</strong>对 GCQ 两边再取一次极锥，真相便一目了然：因为线性化锥 \(\mathcal L_C(x^*)\) 天生是闭凸锥，所以 \(\mathcal L_C(x^*)^{\circ\circ}=\mathcal L_C(x^*)\)，而 \(T_C(x^*)^{\circ\circ}=\overline{\operatorname{conv}}T_C(x^*)\)。由此立得一个深刻刻画：</p>
+<div class="math">
+\[
+
+\mathrm{GCQ}\iff\overline{\operatorname{conv}}T_C(x^*)=\mathcal L_C(x^*).
+
+\]
+</div>
+
+<div class="figure">
+  <svg viewBox="0 0 560 190" width="520" aria-label="非凸切锥与闭凸包对比">
+    <g transform="translate(145,98)">
+      <rect x="0" y="-70" width="85" height="70" fill="#eaf6f3"/>
+      <rect x="-85" y="0" width="85" height="70" fill="#eaf6f3"/>
+      <line x1="-100" y1="0" x2="100" y2="0" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="0" y1="-82" x2="0" y2="82" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3" fill="#1e293b"/>
+      <text x="42" y="-32" text-anchor="middle" font-size="11.5" fill="#157a74" font-weight="700">第一象限</text>
+      <text x="-42" y="40" text-anchor="middle" font-size="11.5" fill="#157a74" font-weight="700">第三象限</text>
+      <text x="0" y="96" text-anchor="middle" font-size="12" fill="#334155">非凸切锥 T_C(x*)（极锥为 {0}）</text>
+    </g>
+    <text x="280" y="102" text-anchor="middle" font-size="18" fill="#64748b">⇒</text>
+    <g transform="translate(415,98)">
+      <rect x="-85" y="-70" width="170" height="140" fill="#eef4fb"/>
+      <line x1="-100" y1="0" x2="100" y2="0" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="0" y1="-82" x2="0" y2="82" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="0" cy="0" r="3" fill="#1e293b"/>
+      <text x="0" y="-22" text-anchor="middle" font-size="12" fill="#2f5a8c" font-weight="700">ℝ²（全平面）</text>
+      <text x="0" y="96" text-anchor="middle" font-size="12" fill="#334155">闭凸包 conv̄ T_C(x*)（极锥同样为 {0}）</text>
+    </g>
+  </svg>
+  <div class="figure-cap">图 8.1 · 一阶最优性条件（线性泛函非负）对凸组合与极限保持封闭，极锥自动忽略不能被线性泛函识别的非凸细节。</div>
+</div>
+
+<p>GCQ 在如下“统一保证”意义下是最弱的 CQ：固定约束表示的可行集 \(C\) 与点 \(x^*\)，若要求<strong>对一切在 \(x^*\) 处可微且以 \(x^*\) 为局部极小点的目标函数 \(f\) 都存在 KKT 乘子</strong>，这一要求的充要条件恰好是 GCQ。</p>
+
+<details class="proof-box">
+  <summary>证明：GCQ 的统一最弱性</summary>
+  <div>
+    <p>充分性已由 Farkas 引理保证。若 GCQ 不成立，则存在 \(v\in T_C(x^*)^\circ\setminus\mathcal L_C(x^*)^\circ\)。定义</p>
+    <div class="math">\[\rho(r)=\sup\left(\{0\}\cup\left\{\frac{v^\top(x-x^*)}{\|x-x^*\|}:x\in C,\ 0<\|x-x^*\|\leq r\right\}\right).\]</div>
+    <p>因 \(v\in T_C(x^*)^\circ\)，有 \(\rho(r)\to0\ (r\to0^+)\)。构造 \(f(x)=-v^\top(x-x^*)+\|x-x^*\|\rho(\|x-x^*\|)\)。对所有 \(x\in C\) 均有 \(f(x)\geq0=f(x^*)\)，且 \(\nabla f(x^*)=-v\)。倘若此时 KKT 成立，则要求 \(v=-\nabla f(x^*)\in\mathcal L_C(x^*)^\circ\)，矛盾。证毕。</p>
+  </div>
+</details>
+
+<p>实际使用时，约束资格条件往往通过两个便于检验的代数条件引入。</p>
+<p><strong>LICQ</strong> 要求全部活跃不等式梯度与等式梯度 \(\{\nabla g_i(x^*):i\in I(x^*)\}\cup\{\nabla h_j(x^*)\}_{j=1}^p\) 线性无关（同时保证 KKT 乘子唯一）。</p>
+<p><strong>MFCQ</strong> 放宽为：等式约束梯度 \(\{\nabla h_j(x^*)\}_{j=1}^p\) 线性无关，且存在严格内向一阶可行方向 \(d\) 使 \(\nabla h_j(x^*)^\top d=0\ (\forall j)\) 且 \(\nabla g_i(x^*)^\top d<0\ (\forall i\in I(x^*))\)。</p>
+
+<p>四者的强弱关系可以排成一条单向的链：</p>
+
+<div class="flow">
+  <div class="flow-box">LICQ<br><span class="small">活跃约束梯度全体线性无关（保证乘子存在且唯一）</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box">MFCQ<br><span class="small">等式梯度无关，且存在严格内向一阶可行方向</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box">ACQ<br><span class="small">\(T_C(x^*)=\mathcal L_C(x^*)\)</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box active">GCQ<br><span class="small">\(T_C(x^*)^\circ=\mathcal L_C(x^*)^\circ \iff \overline{\operatorname{conv}}T_C(x^*)=\mathcal L_C(x^*)\)</span></div>
+</div>
+</section>
+
+<!-- SECTION 9 -->
+<section class="section" id="s9">
+<h3><span class="num">09</span><span class="title">Fritz–John 条件</span></h3>
+
+<p>如果连最弱的 GCQ 都不满足，KKT 乘子可能不存在；此时只需把目标函数梯度也配上一个非负乘子 \(\alpha\geq0\)，就能得到无需任何 CQ 的 Fritz–John（FJ）条件。</p>
+
+<div class="definition">
+  <div class="box-title">定义 9.1 · Fritz–John 条件</div>
+  存在不全为零的乘子 \(\alpha\geq0,\ \mu_i\geq0,\ \lambda_j\in\mathbb R\)，使得
+  \[
+  \alpha\nabla f(x^*)+\sum_i\mu_i\nabla g_i(x^*)+\sum_j\lambda_j\nabla h_j(x^*)=0,\qquad \mu_i g_i(x^*)=0.
+  \]
+</div>
+
+<p>当 \(\alpha>0\)（正常分支）时，除以 \(\alpha\) 即回归 KKT；当 \(\alpha=0\)（异常分支）时，目标函数完全退出方程，式子退化为约束梯度的非平凡依赖关系 \(\sum_i\mu_i\nabla g_i(x^*)+\sum_j\lambda_j\nabla h_j(x^*)=0\)。</p>
+
+<p>用第 6 节的择一定理来审视，KKT 与 FJ 分别对应两种不同的择一定理：</p>
+
+<div class="grid">
+  <div class="mini">
+    <h4>KKT：Farkas 型（排除全部线性化下降方向）</h4>
+    <p>系统 \(\{Ad\leq0,\ Bd=0,\ \nabla f^\top d<0\}\) 无解（在 GCQ 保证下等价于局部极小性），由 Farkas 极锥公式得 \(\nabla f+A^\top\mu+B^\top\lambda=0\ (\mu\geq0)\)。</p>
+  </div>
+  <div class="mini">
+    <h4>FJ：Gordan 型（排除严格方向系统）</h4>
+    <p>当 \(B\) 满行秩时，系统 \(\{Ad<0,\ Bd=0,\ \nabla f^\top d<0\}\) 若有解则可局部修正出真实可行下降路径，故必无解；由投影到 \(\ker B\) 上的 Gordan 定理得 \(\alpha\nabla f+A^\top\mu+B^\top\lambda=0\)（若 \(B\) 秩亏则直接取 \(\alpha=0,\mu=0,\lambda\neq0\)）。</p>
+  </div>
+</div>
+
+<p>注意，严格方向集合 \(\{d:Ad<0,\ Bd=0\}\) 只是线性化可行方向集合 \(\{d:Ad\leq0,\ Bd=0\}\) 的一个子集。排除较大集合中的下降方向要求更强（需要 CQ），而仅排除严格下降方向则更容易成立（不需要 CQ），代价是可能出现 \(\alpha=0\) 的异常分支。</p>
+
+<p>记 \(A\) 为活跃不等式梯度按行组成的矩阵，\(B\) 为等式梯度按行组成的矩阵。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 9.1 · MFCQ 的异常乘子刻画</div>
+  在有限维光滑约束问题中，\(\mathrm{MFCQ}\iff \text{不存在非零异常乘子}\)（即不存在 \((\mu,\lambda)\neq0,\ \mu\geq0\) 使 \(A^\top\mu+B^\top\lambda=0\)）。
+</div>
+
+<details class="proof-box">
+  <summary>证明（Gordan 定理在 ker B 上的直接应用）</summary>
+  <div>
+    <p>若 MFCQ 成立且 \(A^\top\mu+B^\top\lambda=0\)，与严格方向 \(d\)（\(Bd=0,\ Ad<0\)）作内积得 \(\mu^\top Ad=0\)，因 \(\mu\geq0,\ Ad<0\) 迫使 \(\mu=0\)，再由 \(B\) 满行秩迫使 \(\lambda=0\)，矛盾。</p>
+    <p>反之，若无非零异常乘子，则 \(B\) 必满行秩（否则存在非零 \(\lambda\) 使 \(B^\top\lambda=0\)）。将 \(A\) 的各行正交投影到 \(\ker B\) 后应用 Gordan 定理：要么存在 \(d\in\ker B\) 使 \(Ad<0\)（即 MFCQ 成立）；要么存在非零 \(\mu\geq0\) 使 \(A^\top\mu\) 投影到 \(\ker B\) 为零，即 \(A^\top\mu\in\operatorname{im}(B^\top)\)，这意味着存在 \(\lambda\) 使 \(A^\top\mu+B^\top\lambda=0\)，与前提矛盾。证毕。</p>
+  </div>
+</details>
+
+<div class="theorem">
+  <div class="box-title">定理 9.2 · MFCQ 推出 ACQ，进而推出 Fritz–John 定理</div>
+  假设 \(f,g_i,h_j\) 在 \(x^*\) 邻域连续可微且 \(x^*\) 为局部极小点：
+  <br>（1）若 MFCQ 成立，则 ACQ 成立（\(T_C(x^*)=\mathcal L_C(x^*)\)）；
+  <br>（2）无需任何 CQ，在 \(x^*\) 处必存在满足 FJ 条件的非全零乘子 \((\alpha,\mu,\lambda)\)。
+</div>
+
+<details class="proof-box">
+  <summary>证明（等式约束的 Brouwer 不动点修正与分支讨论）</summary>
+  <div>
+    <p><strong>第一部分（MFCQ ⇒ ACQ）：</strong>由 \(B=Dh(x^*)\) 满行秩，取右逆 \(R=B^\top(BB^\top)^{-1}\)（满足 \(BR=I\)）。展开 \(h(x^*+z)=Bz+r(z)\)，其中 \(r(z)=o(\|z\|)\)。任取 \(d\in\mathcal L_C(x^*)\)，借 MFCQ 严格方向 \(d_0\) 令 \(d_\varepsilon=d+\varepsilon d_0\ (\varepsilon>0)\)，则 \(Bd_\varepsilon=0,\ Ad_\varepsilon<0\)。</p>
+    <p>寻找修正项 \(u_t=o(t)\) 使 \(h(x^*+td_\varepsilon+Ru_t)=0\)，等价于不动点方程 \(u_t=-r(td_\varepsilon+Ru_t)\)。当 \(t>0\) 充分小时，由 \(r(z)=o(\|z\|)\)，右端连续映射将小半径闭球映回自身，据 Brouwer 不动点定理存在解 \(u_t=o(t)\)。令 \(x(t)=x^*+td_\varepsilon+Ru_t\)，等式精确满足，活跃不等式因 \(Ad_\varepsilon<0\) 在充分小 \(t>0\) 下严格成立，非活跃约束由连续性保持，故 \(d_\varepsilon\in T_C(x^*)\)。令 \(\varepsilon\to0^+\) 并由切锥闭性得 \(d\in T_C(x^*)\)，故 \(T_C(x^*)=\mathcal L_C(x^*)\)。</p>
+    <p><strong>第二部分（FJ 定理）：</strong>若存在非零异常乘子，直接取 \(\alpha=0\) 即得 FJ；若不存在，由定理 9.1 知 MFCQ 成立，从而 ACQ 成立，KKT 乘子存在，取 \(\alpha=1\) 即得 FJ。证毕。</p>
+  </div>
+</details>
+</section>
+
+<!-- SECTION 10 -->
+<section class="section" id="s10">
+<h3><span class="num">10</span><span class="title">FJ 与正则法锥</span></h3>
+
+<p>必须明确区分：FJ 条件并不是真实正则法锥 \(\widehat N_C(x^*)\) 的等价表示，而是一个允许约束梯度退化时脱身而出的齐次化条件。再看 \(\min x\ \text{s.t.}\ x^2\leq0\)，唯一可行点 \(x^*=0\) 处有：</p>
+<div class="example">
+  <div class="box-title">退化反例中的几何反差</div>
+  \[
+  \widehat N_C(0)=\mathbb R\quad(\text{包含 }-\nabla f(0)=-1),
+  \qquad
+  N_{\mathrm{lin}}(0)=\{0\}\quad(\text{无法表示 }-1).
+  \]
+</div>
+<p>此时 KKT 方程 \(1+\mu\cdot 0=0\) 无解；但 FJ 只需取 \(\alpha=0,\ \mu=1\) 即可成立。甚至把目标函数换成 \(\min(-x)\) 或任意其他可微函数，同一组 \(\alpha=0,\ \mu=1\) 照样成立——它只报告了“约束梯度自身退化”，并未反映目标函数信息。一般而言 \(\mathrm{KKT}\implies\mathrm{FJ}\)；只有在 MFCQ 下才排除异常分支，使得 \(\mathrm{FJ}\implies\mathrm{KKT}\)。</p>
+</section>
+
+<!-- SECTION 11 -->
+<section class="section" id="s11">
+<h3><span class="num">11</span><span class="title">扩展空间视角</span></h3>
+
+<p>把问题放进 \(\mathbb R^{n+1}\) 的扩展集合 \(S=\{(x,t):g_i(x)\leq0,\ h_j(x)=0,\ f(x)\leq t\}\) 中，原问题等价于在 \(S\) 上最小化 \(t\)。局部极小点 \((x^*,t^*)\ (t^*=f(x^*))\) 对任意邻近可行 \((x,t)\in S\) 满足 \(t\geq f(x)\geq t^*\)，即 \(-(t-t^*)\leq0\)，因此</p>
+<div class="math">\[(0,-1)\in\widehat N_S(x^*,t^*).\]</div>
+<p>若扩展空间满足相应的线性化法锥表示，将 \((0,-1)\) 写成 \((\nabla g_i,0)\)、\((\nabla h_j,0)\) 与 \((\nabla f,-1)\) 的组合：</p>
+<div class="math">\[(0,-1)=\sum_i\mu_i(\nabla g_i,0)+\sum_j\lambda_j(\nabla h_j,0)+\alpha(\nabla f,-1).\]</div>
+<p>末尾坐标 \(-1=-\alpha\) 直接强制 \(\alpha=1\)，前 \(n\) 个坐标随即给出 KKT。由此也可见，该法锥表示直接锁定的是 KKT，而非 FJ 的异常分支。</p>
+</section>
+
+<div class="part">
+  <p class="part-kicker">第三部分</p>
+  <h2 class="part-title">对偶、凸性与非光滑拓展</h2>
+</div>
+
+<!-- SECTION 12 -->
+<section class="section" id="s12">
+<h3><span class="num">12</span><span class="title">拉格朗日函数与全局下界</span></h3>
+
+<p>局部最优性的推导并不一定非要经过拉格朗日函数，但它之所以是优化理论的基石，是因为它开启了<strong>全局对偶下界</strong>的构造。</p>
+
+<p>考虑一般优化问题 \((P):\ p^*=\inf_{x\in C}f(x)\)。对任何可行点 \(x\in C\)，若取 \(\mu_i\geq0\) 和 \(\lambda_j\in\mathbb R\)，则恒有 \(\mu_i g_i(x)\leq0\) 与 \(\lambda_j h_j(x)=0\)。相加即得在一切可行点上成立的全局低估不等式：</p>
+<div class="math">\[L(x,\mu,\lambda):=f(x)+\sum_i\mu_i g_i(x)+\sum_j\lambda_j h_j(x)\leq f(x).\]</div>
+
+<div class="definition">
+  <div class="box-title">定义 12.1 · 对偶函数与对偶问题</div>
+  固定合法乘子 \(\mu\geq0,\ \lambda\in\mathbb R^p\)，定义<strong>拉格朗日对偶函数</strong>为
+  \[
+  q(\mu,\lambda)=\inf_x L(x,\mu,\lambda).
+  \]
+  因对任意可行点 \(q(\mu,\lambda)\leq L(x,\mu,\lambda)\leq f(x)\)，故恒有 \(q(\mu,\lambda)\leq p^*\)。为寻找最紧下界，构造<strong>拉格朗日对偶问题</strong>：
+  \[
+  (D)\qquad d^*=\sup_{\mu\geq0,\lambda} q(\mu,\lambda).
+  \]
+</div>
+<p>无论原问题是否凸，\(q(\mu,\lambda)\) 作为一族仿射函数的逐点下确界，天然是凹函数，因此 \((D)\) 始终是凸优化问题。</p>
+</section>
+
+<!-- SECTION 13 -->
+<section class="section" id="s13">
+<h3><span class="num">13</span><span class="title">弱对偶、强对偶与鞍点</span></h3>
+
+<div class="theorem">
+  <div class="box-title">定理 13.1 · 弱对偶定理</div>
+  无需任何凸性或可微性，恒有 \(d^*\leq p^*\)。
+</div>
+<p>当差值（对偶间隙）为零即 \(d^*=p^*\) 时，称<strong>强对偶成立</strong>。若原问题全局最优解 \(x^*\) 与对偶最优解 \((\mu^*,\lambda^*)\) 均存在且强对偶成立，则不等式链 \(f(x^*)=p^*=d^*=q(\mu^*,\lambda^*)\leq L(x^*,\mu^*,\lambda^*)\leq f(x^*)\) 被完全挤平，从而直接推出：</p>
+<div class="math">\[\mu_i^* g_i(x^*)=0,\qquad x^*\in\arg\min_x L(x,\mu^*,\lambda^*).\]</div>
+<p>在可微时，后者立刻给出 KKT 驻点方程 \(\nabla_x L(x^*,\mu^*,\lambda^*)=0\)——这是一条完全脱离切锥、纯粹从全局对偶推出 KKT 驻点的路线。</p>
+
+<div class="definition">
+  <div class="box-title">定义 13.1 · 拉格朗日鞍点</div>
+  若点 \((x^*,\mu^*,\lambda^*)\ (\mu^*\geq0)\) 对一切 \(x,\ \mu\geq0,\ \lambda\) 满足
+  \[
+  L(x^*,\mu,\lambda)\leq L(x^*,\mu^*,\lambda^*)\leq L(x,\mu^*,\lambda^*),
+  \]
+  则称之为 \(L\) 的一个鞍点。
+</div>
+
+<div class="theorem">
+  <div class="box-title">定理 13.2 · 鞍点与原始、对偶最优性</div>
+  拉格朗日函数存在鞍点 \((x^*,\mu^*,\lambda^*)\)，当且仅当 \(x^*\) 原问题最优、\((\mu^*,\lambda^*)\) 对偶最优且强对偶成立；此时 \(L(x^*,\mu^*,\lambda^*)=p^*=d^*\)。
+</div>
+
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p><strong>（⇒）</strong>在左侧不等式中令 \(\lambda\) 趋于正负无穷，迫使 \(h(x^*)=0\)；令 \(\mu_i\to+\infty\) 迫使 \(g_i(x^*)\leq0\)；再取 \(\mu=0\) 得 \(\sum_i\mu_i^* g_i(x^*)\geq0\)，从而 \(\mu_i^* g_i(x^*)=0\) 且 \(L(x^*,\mu^*,\lambda^*)=f(x^*)\)。右侧不等式则说明 \(q(\mu^*,\lambda^*)=L(x^*,\mu^*,\lambda^*)=f(x^*)\)。结合弱对偶 \(q(\mu^*,\lambda^*)\leq d^*\leq p^*\leq f(x^*)\)，全部取等。</p>
+    <p><strong>（⇐）</strong>强对偶与最优性直接给出 \(L(x^*,\mu,\lambda)\leq f(x^*)=L(x^*,\mu^*,\lambda^*)=q(\mu^*,\lambda^*)\leq L(x,\mu^*,\lambda^*)\)。证毕。</p>
+  </div>
+</details>
+<p class="note">注意在一般非凸问题中 \(\mathrm{KKT}\not\Rightarrow\text{鞍点}\)，因为驻点未必是 \(L(\cdot,\mu^*,\lambda^*)\) 的全局极小点。</p>
+</section>
+
+<!-- SECTION 14 -->
+<section class="section" id="s14">
+<h3><span class="num">14</span><span class="title">影子价格</span></h3>
+
+<p>考察将约束右端扰动为 \((u,w)\) 的参数化问题：</p>
+<div class="math">\[v(u,w)=\inf\{f(x):g(x)\leq u,\ h(x)=w\},\qquad v(0,0)=p^*.\]</div>
+<p>扰动问题的对偶下确界为 \(\inf_x L_{u,w}(x,\mu,\lambda)=q(\mu,\lambda)-\mu^\top u-\lambda^\top w\)。若在 \((0,0)\) 处强对偶成立且存在对偶最优解 \((\mu^*,\lambda^*)\)，由扰动问题的弱对偶即得值函数 \(v\) 的全局仿射下界：</p>
+<div class="math">\[v(u,w)\geq p^*-\mu^{*\top}u-\lambda^{*\top}w.\]</div>
+<p>当 \(v\) 在原点可微时，便有 \(\nabla v(0,0)=(-\mu^*,-\lambda^*)^\top\)。乘子 \(\mu_i^*\) 衡量了放宽第 \(i\) 个不等式约束所带来的最优成本边际下降率（即经济学中的影子价格）。</p>
+
+<div class="example">
+  <div class="box-title">算例：\(\min_x x^2\ \text{s.t.}\ x\geq a\ (a>0)\)</div>
+  <p>改写约束为 \(g(x)=a-x\leq0\)，显然 \(x^*=a,\ p^*(a)=a^2\)。构造 \(L(x,\mu)=x^2+\mu(a-x)\ (\mu\geq0)\)，配平方求下确界得 \(q(\mu)=\inf_x[(x-\mu/2)^2+\mu a-\mu^2/4]=\mu a-\mu^2/4\)。对偶问题 \(\max_{\mu\geq0}(\mu a-\mu^2/4)\) 求导得 \(\mu^*=2a,\ d^*=a^2=p^*(a)\)。核对灵敏度：\(\frac{dp^*(a)}{da}=2a=\mu^*\)。</p>
+</div>
+</section>
+
+<!-- SECTION 15 -->
+<section class="section" id="s15">
+<h3><span class="num">15</span><span class="title">凸优化中 KKT 的充分性</span></h3>
+
+<p>可微凸函数满足一阶不等式 \(f(y)\geq f(x)+\nabla f(x)^\top(y-x)\)，这使得一阶驻点直接升级为全局极小点。</p>
+
+<div class="theorem">
+  <div class="box-title">定理 15.1 · 凸优化 KKT 充分性</div>
+  若 \(f\) 与所有 \(g_i\) 为可微凸函数，所有 \(h_j\) 为仿射函数，且 \((x^*,\mu^*,\lambda^*)\) 满足 KKT 条件，则 \(x^*\) 必为全局极小点。
+</div>
+
+<details class="proof-box">
+  <summary>证明</summary>
+  <div>
+    <p>固定乘子构造 \(L(x)=f(x)+\sum_i\mu_i^*g_i(x)+\sum_j\lambda_j^*h_j(x)\)。由 \(\mu_i^*\geq0\) 及凸性假设，\(L\) 是可微凸函数。由 \(\nabla L(x^*)=0\) 得 \(L(x)\geq L(x^*)\)。对任意可行点 \(x\)，有 \(f(x)\geq L(x)\geq L(x^*)=f(x^*)\)（最后一步用到互补松弛与可行性）。证毕。</p>
+  </div>
+</details>
+
+<p class="note">凸优化中同样常见 <strong>Slater 条件</strong>（存在可行点使所有非线性不等式严格成立、仿射等式成立），它是保证强对偶及对偶最优解存在的常用充分条件，但并非强对偶成立的必要条件。</p>
+</section>
+
+<!-- SECTION 16 -->
+<section class="section" id="s16">
+<h3><span class="num">16</span><span class="title">非光滑推广与求和法则</span></h3>
+
+<p>撤去 \(f\) 的可微性后，\(0\in\widehat\partial(f+\delta_C)(x^*)\) 对一切有限值局部极小点仍然成立，但一般不能再直接拆分为 \(\widehat\partial f(x^*)+\widehat N_C(x^*)\)。</p>
+
+<div class="example">
+  <div class="box-title">求和法则失效反例：\(f(x,y)=x^2-|y|,\ C=\{(x,y):y=0\}\)</div>
+  <p>限制在 \(C\) 上有 \((f+\delta_C)(x,0)=x^2\)，故原点是全局极小点且 \(\widehat\partial(f+\delta_C)(0,0)=\{0\}\times\mathbb R\neq\varnothing\)。然而单独考察 \(f\)，若 \((a,b)\in\widehat\partial f(0,0)\)，沿 \(x\) 轴趋近迫使 \(a=0\)，而沿 \(y\to0^+\) 要求 \(-1-b\geq0\ (b\leq-1)\)，沿 \(y\to0^-\) 却要求 \(-1+b\geq0\ (b\geq1)\)，矛盾。故 \(\widehat\partial f(0,0)=\varnothing\)，导致 \(\widehat\partial f(0,0)+\widehat N_C(0,0)=\varnothing\)。</p>
+</div>
+<p class="note">在非光滑优化中，要将复合次微分拆解为目标函数的广义次微分与约束法锥之和，需要借助 Clarke / Mordukhovich 次微分及相应的正则性或 Lipschitz 条件。</p>
+</section>
+
+<!-- SECTION 17 -->
+<section class="section" id="s17">
+<h3><span class="num">17</span><span class="title">理论总览与统一结构</span></h3>
+
+<p>站在凸锥对偶与变分分析的高处回望，整套优化理论其实由一张严密的逻辑网统一起来：</p>
+
+<div class="flow">
+  <div class="flow-box"><strong>凸锥对偶与分离基础</strong><br><span class="small">\(K^{\circ\circ}=\overline{\operatorname{conv}}K\) · 闭凸锥分离 · Moreau 正交分解 \(x=P_K(x)+P_{K^\circ}(x)\)</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box"><strong>三大择一定理（不可行性证书）</strong><br><span class="small">Farkas（锥成员资格） · Gordan（严格可行性） · Stiemke（严格正乘子）</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box active"><strong>局部一阶最优性条件与 CQ</strong><br><span class="small">Farkas 型 ⇒ KKT（需 \(\mathrm{GCQ}\iff\overline{\operatorname{conv}}T_C=\mathcal L_C\)）<br>Gordan 型 ⇒ FJ（无需 CQ，被 MFCQ 排除异常分支）</span></div>
+  <div class="flow-arrow">↓</div>
+  <div class="flow-box"><strong>全局对偶与敏感性</strong><br><span class="small">拉格朗日函数下界 · 弱/强对偶 · 鞍点等价性 · 影子价格</span></div>
+</div>
+
+<p>整套结构中最常用的九个公式如下。</p>
+<div class="grid">
+  <div class="mini">
+    <h4>几何与变分主线</h4>
+    <p>1. 正则法锥：\(\widehat\partial\delta_C(x^*)=\widehat N_C(x^*)=T_C(x^*)^\circ\)</p>
+    <p>2. 最一般可微条件：\(-\nabla f(x^*)\in T_C(x^*)^\circ\)</p>
+    <p>3. GCQ 双极锥刻画：\(T_C^\circ=\mathcal L_C^\circ \iff \overline{\operatorname{conv}}T_C=\mathcal L_C\)</p>
+    <p>4. Farkas 极锥：\(\mathcal L_C^\circ=\operatorname{cone}\{\nabla g_i:i\in I\}+\operatorname{span}\{\nabla h_j\}\)</p>
+    <p>5. FJ 条件：\(\alpha\nabla f+\sum_i\mu_i\nabla g_i+\sum_j\lambda_j\nabla h_j=0\)</p>
+  </div>
+  <div class="mini">
+    <h4>凸锥对偶基石</h4>
+    <p>6. 极锥定义：\(K^\circ=\{y:\langle y,x\rangle\leq0,\ \forall x\in K\}\)</p>
+    <p>7. 双极锥定理：\(K^{\circ\circ}=\overline{\operatorname{conv}}K\)</p>
+    <p>8. 闭凸锥分离：\(b\notin K\iff\exists y\in K^\circ:\langle y,b\rangle>0\)</p>
+    <p>9. Moreau 分解：\(x=P_K(x)+P_{K^\circ}(x),\quad P_K(x)\perp P_{K^\circ}(x)\)</p>
+  </div>
+</div>
+
+<p>这些概念看似都在回答“最优性”，实际承担的分工并不相同。</p>
+<div class="table-wrap">
+<table>
+<tr><th>概念 / 定理</th><th>在理论大厦中真正解决的问题</th></tr>
+<tr><td>Indicator Function &amp; Fermat</td><td>把集合约束无损吸收进目标函数，建立无条件的一阶基准条件</td></tr>
+<tr><td>切锥与正则法锥</td><td>刻画真实可行方向与法向空间；借 Moreau 分解给出梯度切向/法向投影</td></tr>
+<tr><td>双极锥定理</td><td>确立闭凸锥的自反性，证明线性化锥与闭凸化切锥的等价关系（GCQ）</td></tr>
+<tr><td>Farkas / Gordan / Stiemke</td><td>完成 H-表示与 V-表示转换，分别支撑 KKT、FJ/MFCQ 与严格正性证书</td></tr>
+<tr><td>GCQ / MFCQ / LICQ</td><td>防止约束一阶线性化丢失真实几何，或排除约束梯度自身的退化依赖</td></tr>
+<tr><td>Fritz–John 与 KKT</td><td>前者无条件保留乘子依赖关系，后者在正常分支下给出互补松弛与驻点</td></tr>
+<tr><td>拉格朗日函数与对偶</td><td>构造全局下界与凹对偶问题，刻画鞍点结构与约束扰动的影子价格</td></tr>
+</table>
+</div>
+</section>
+
+<section class="section" id="references">
+<h3><span class="num">附</span><span class="title">参考资料与建议学习路线</span></h3>
+
+<div class="grid">
+  <div class="mini">
+    <h4>1. 变分分析与凸锥理论</h4>
+    <ul>
+      <li>R. T. Rockafellar &amp; R. J-B. Wets, <i>Variational Analysis</i></li>
+      <li>J. M. Borwein &amp; A. S. Lewis, <i>Convex Analysis and Nonlinear Optimization</i></li>
+    </ul>
+  </div>
+  <div class="mini">
+    <h4>2. 非线性规划与凸对偶</h4>
+    <ul>
+      <li>D. P. Bertsekas, <i>Nonlinear Programming</i></li>
+      <li>S. Boyd &amp; L. Vandenberghe, <i>Convex Optimization</i></li>
+      <li>R. T. Rockafellar, <i>Convex Analysis</i></li>
+    </ul>
+  </div>
+</div>
+
+<p>如果打算从头读一遍，建议按下面的顺序推进。</p>
+<ol>
+  <li>先脱离具体约束方程，建立切锥、极锥、正则法锥与 Indicator-Fermat 的直觉。</li>
+  <li>吃透双极锥定理、闭凸锥分离判据以及 Moreau 正交分解，理解“极锥是分离证书而非补集”。</li>
+  <li>把 Farkas、Gordan、Stiemke 统一到凸锥对偶下理解，看清 V-表示与 H-表示的转换。</li>
+  <li>研究线性化偏差与 CQ 强弱链条（尤其 \(\mathrm{GCQ}\iff\overline{\operatorname{conv}}T_C=\mathcal L_C\)），再对照 FJ 的 Gordan 型推导与退化反例。</li>
+  <li>最后转向全局视角，系统掌握拉格朗日对偶、鞍点定理、凸优化充分性及影子价格。</li>
+</ol>
+</section>
+
+</div>
+
+<script>
+(function() {
+  // 1. 全部展开 / 收起证明
+  const toggleBtn = document.getElementById('toggleProofsBtn');
+  const proofs = Array.from(document.querySelectorAll('details.proof-box'));
+  if (toggleBtn && proofs.length) {
+    const syncLabel = () => {
+      toggleBtn.textContent = proofs.some(d => !d.open) ? '展开全部证明' : '收起全部证明';
+    };
+    syncLabel();
+    toggleBtn.addEventListener('click', () => {
+      const expand = proofs.some(d => !d.open);
+      proofs.forEach(d => { d.open = expand; });
+      syncLabel();
+    });
+  }
+
+  // 2. Moreau 分解交互演示
+  const r1 = document.getElementById('rangeX1');
+  const r2 = document.getElementById('rangeX2');
+  const val1 = document.getElementById('valX1');
+  const val2 = document.getElementById('valX2');
+  const outP = document.getElementById('outP');
+  const outQ = document.getElementById('outQ');
+  const outDot = document.getElementById('outDot');
+  const outNorm = document.getElementById('outNorm');
+  const outEq = document.getElementById('outEq');
+  const vecX = document.getElementById('svgVecX');
+  const vecP = document.getElementById('svgVecP');
+  const vecQ = document.getElementById('svgVecQ');
+  const dash1 = document.getElementById('svgDash1');
+  const dash2 = document.getElementById('svgDash2');
+  const lblX = document.getElementById('lblX');
+  const lblP = document.getElementById('lblP');
+  const lblQ = document.getElementById('lblQ');
+
+  const scale = 44; // px per unit
+  function setVec(el, x, y) {
+    const px = x * scale, py = -y * scale;
+    const len = Math.hypot(px, py);
+    if (len < 2) {
+      el.setAttribute('visibility', 'hidden');
+    } else {
+      el.setAttribute('visibility', 'visible');
+      el.setAttribute('x2', px.toFixed(1));
+      el.setAttribute('y2', py.toFixed(1));
+    }
+  }
+  function setLbl(el, x, y, dx, dy) {
+    if (Math.hypot(x, y) < 0.08) {
+      el.setAttribute('visibility', 'hidden');
+    } else {
+      el.setAttribute('visibility', 'visible');
+      el.setAttribute('x', (x * scale + dx).toFixed(1));
+      el.setAttribute('y', (-y * scale + dy).toFixed(1));
+    }
+  }
+
+  function updateMoreau() {
+    const x1 = parseFloat(r1.value);
+    const x2 = parseFloat(r2.value);
+    const p1 = Math.max(x1, 0), p2 = Math.max(x2, 0);
+    const q1 = Math.min(x1, 0), q2 = Math.min(x2, 0);
+    const dot = p1 * q1 + p2 * q2;
+    const normSq = x1 * x1 + x2 * x2;
+
+    val1.textContent = x1.toFixed(1);
+    val2.textContent = x2.toFixed(1);
+    outP.textContent = `(${p1.toFixed(1)}, ${p2.toFixed(1)})`;
+    outQ.textContent = `(${q1.toFixed(1)}, ${q2.toFixed(1)})`;
+    outDot.textContent = Math.abs(dot).toFixed(2);
+    outNorm.textContent = normSq.toFixed(2);
+    outEq.textContent = `(${x1.toFixed(1)}, ${x2.toFixed(1)}) = (${p1.toFixed(1)}, ${p2.toFixed(1)}) + (${q1.toFixed(1)}, ${q2.toFixed(1)})`;
+
+    setVec(vecX, x1, x2);
+    setVec(vecP, p1, p2);
+    setVec(vecQ, q1, q2);
+    setLbl(lblX, x1, x2, x1 >= 0 ? 7 : -14, x2 >= 0 ? -7 : 14);
+    setLbl(lblP, p1, p2, 6, -7);
+    setLbl(lblQ, q1, q2, -14, 14);
+
+    dash1.setAttribute('x1', (p1 * scale).toFixed(1));
+    dash1.setAttribute('y1', (-p2 * scale).toFixed(1));
+    dash1.setAttribute('x2', (x1 * scale).toFixed(1));
+    dash1.setAttribute('y2', (-x2 * scale).toFixed(1));
+
+    dash2.setAttribute('x1', (q1 * scale).toFixed(1));
+    dash2.setAttribute('y1', (-q2 * scale).toFixed(1));
+    dash2.setAttribute('x2', (x1 * scale).toFixed(1));
+    dash2.setAttribute('y2', (-x2 * scale).toFixed(1));
+  }
+
+  r1.addEventListener('input', updateMoreau);
+  r2.addEventListener('input', updateMoreau);
+  document.getElementById('resetMoreau').addEventListener('click', () => {
+    r1.value = '2.0';
+    r2.value = '-1.5';
+    updateMoreau();
+  });
+  updateMoreau();
+})();
+</script>
