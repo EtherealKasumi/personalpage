@@ -1207,20 +1207,84 @@
         body.lecture-post .lecture .widget { margin: 1.5em 0; }
         body.lecture-post .lecture .grid { margin: 1.2em 0; }
 
+        /* 窄屏：目录改为底部抽屉，由右下角按钮唤起 */
+        .toc-fab, .toc-backdrop { display: none; }
+
         @media (max-width: 1200px) {
             .lecture-grid { display: block; }
-            .lecture-toc {
+
+            body.post .lecture-toc {
                 grid-area: auto;
-                position: static;
-                max-height: 220px;
+                position: fixed;
+                top: auto;
+                left: 12px;
+                right: 12px;
+                bottom: 12px;
+                width: calc(100% - 24px);
+                z-index: 130;
+                max-height: min(68vh, 560px);
+                margin: 0;
+                padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+                background: #fbf9f1;
+                border: 1px solid rgba(15, 48, 79, 0.14);
+                border-radius: 14px;
+                box-shadow: 0 26px 60px -26px rgba(15, 48, 79, 0.5);
                 overflow-y: auto;
-                margin-bottom: 2em;
-                padding: 12px 14px;
-                border: 1px solid rgba(15, 48, 79, 0.1);
-                border-radius: 6px;
-                -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
-                mask-image: linear-gradient(to bottom, #000 82%, transparent);
+                -webkit-overflow-scrolling: touch;
+                opacity: 0;
+                transform: translateY(calc(100% + 24px));
+                transition: transform 0.22s ease, opacity 0.18s ease;
+                pointer-events: none;
             }
+            body.toc-open .lecture-toc {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+
+            .toc-fab {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                position: fixed;
+                right: 16px;
+                bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+                z-index: 131;
+                padding: 10px 16px;
+                font-family: var(--ui-font);
+                font-size: 0.88rem;
+                font-weight: 700;
+                color: #fbf9f1;
+                background: var(--ink-deep);
+                border: 0;
+                border-radius: 999px;
+                box-shadow: 0 14px 30px -14px rgba(15, 48, 79, 0.6);
+                cursor: pointer;
+                transition: opacity 0.18s ease, transform 0.18s ease;
+            }
+            .toc-fab::before {
+                content: "";
+                width: 13px;
+                height: 9px;
+                border-top: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+            }
+            body.toc-open .toc-fab { opacity: 0; transform: scale(0.94); pointer-events: none; }
+
+            .toc-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 129;
+                background: rgba(15, 48, 79, 0.3);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.2s ease;
+            }
+            body.toc-open .toc-backdrop { opacity: 1; pointer-events: auto; }
+
+            /* 给悬浮按钮留出位置，避免盖住文末 */
+            .post-footer { padding-bottom: 64px; }
         }
 
         /* 滚动性能：粘性导航不使用实时模糊/折射 */

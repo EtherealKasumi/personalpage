@@ -9,7 +9,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 <div class="lecture">
 <div class="lecture-grid">
 
-<aside class="lecture-toc" aria-label="目录">
+<aside class="lecture-toc" id="lectureToc" aria-label="目录">
   <div class="toc-head">
     <p class="toc-label">目录</p>
     <button class="btn-mini" id="toggleProofsBtn" type="button">展开证明</button>
@@ -47,6 +47,9 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
     </ul>
   </nav>
 </aside>
+
+<button class="toc-fab" id="tocFab" type="button" aria-controls="lectureToc" aria-expanded="false">目录</button>
+<div class="toc-backdrop" id="tocBackdrop"></div>
 
 <div class="lecture-body">
 <div class="part">
@@ -1013,6 +1016,36 @@ y\in K^\circ
 
 <script>
 (function() {
+  // 0. 窄屏目录抽屉
+  const tocFab = document.getElementById('tocFab');
+  const tocPanel = document.getElementById('lectureToc');
+  const tocBackdrop = document.getElementById('tocBackdrop');
+  if (tocFab && tocPanel) {
+    // 正文容器带 transform，会把它变成 fixed 的包含块，所以窄屏时把抽屉挪到 body
+    const tocGrid = tocPanel.closest('.lecture-grid');
+    const narrow = window.matchMedia('(max-width: 1200px)');
+    const placeToc = () => {
+      if (narrow.matches) {
+        if (tocPanel.parentElement !== document.body) document.body.appendChild(tocPanel);
+        if (tocFab.parentElement !== document.body) document.body.appendChild(tocFab);
+        if (tocBackdrop && tocBackdrop.parentElement !== document.body) document.body.appendChild(tocBackdrop);
+      } else if (tocGrid && tocPanel.parentElement === document.body) {
+        tocGrid.insertBefore(tocPanel, tocGrid.firstChild);
+      }
+    };
+    placeToc();
+    narrow.addEventListener('change', placeToc);
+
+    const setToc = (open) => {
+      document.body.classList.toggle('toc-open', open);
+      tocFab.setAttribute('aria-expanded', String(open));
+    };
+    tocFab.addEventListener('click', () => setToc(true));
+    if (tocBackdrop) tocBackdrop.addEventListener('click', () => setToc(false));
+    tocPanel.addEventListener('click', (e) => { if (e.target.closest('a')) setToc(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setToc(false); });
+  }
+
   // 1. 全部展开 / 收起证明
   const toggleBtn = document.getElementById('toggleProofsBtn');
   const proofs = Array.from(document.querySelectorAll('details.proof-box'));
