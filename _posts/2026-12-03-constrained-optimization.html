@@ -1023,17 +1023,14 @@ y\in K^\circ
   if (tocFab && tocPanel) {
     // 正文容器带 transform，会把它变成 fixed 的包含块，所以窄屏时把抽屉挪到 body
     const tocGrid = tocPanel.closest('.lecture-grid');
-    const navPill = document.querySelector('.top-nav .nav-pill');
-    const navBrand = navPill ? navPill.querySelector('.nav-brand') : null;
     const narrow = window.matchMedia('(max-width: 1200px)');
     const placeToc = () => {
       if (narrow.matches) {
         if (tocPanel.parentElement !== document.body) document.body.appendChild(tocPanel);
-        if (navPill && tocFab.parentElement !== navPill) navPill.insertBefore(tocFab, navBrand || navPill.firstChild);
+        if (tocFab.parentElement !== document.body) document.body.appendChild(tocFab);
         if (tocBackdrop && tocBackdrop.parentElement !== document.body) document.body.appendChild(tocBackdrop);
       } else if (tocGrid && tocPanel.parentElement === document.body) {
         tocGrid.insertBefore(tocPanel, tocGrid.firstChild);
-        if (tocFab.parentElement === navPill) tocGrid.insertBefore(tocFab, tocPanel.nextSibling);
       }
     };
     placeToc();

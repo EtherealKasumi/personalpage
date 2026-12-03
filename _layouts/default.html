@@ -1213,11 +1213,8 @@
         @media (max-width: 1200px) {
             .lecture-grid { display: block; }
             .lecture-body { margin-left: auto; margin-right: auto; }
+            body.post .post-header { padding-top: 56px; }
 
-            /* 目录按钮进导航左端 */
-            .nav-pill { justify-content: flex-start; column-gap: 10px; }
-            .nav-pill .nav-brand { margin-right: auto; }
-            .nav-pill .nav-links { justify-content: flex-start; }
 
             body.post .lecture-toc {
                 grid-area: auto;
@@ -1254,15 +1251,19 @@
                 display: inline-flex;
                 align-items: center;
                 gap: 6px;
-                position: static;
-                padding: 6px 10px;
+                position: fixed;
+                top: calc(86px + env(safe-area-inset-top, 0px));
+                left: 12px;
+                z-index: 131;
+                padding: 7px 12px;
                 font-family: var(--ui-font);
                 font-size: 0.8rem;
                 font-weight: 700;
                 color: var(--ink-deep);
-                background: rgba(15, 48, 79, 0.06);
-                border: 1px solid rgba(15, 48, 79, 0.14);
+                background: rgba(251, 249, 241, 0.96);
+                border: 1px solid rgba(15, 48, 79, 0.16);
                 border-radius: 999px;
+                box-shadow: 0 8px 20px -12px rgba(15, 48, 79, 0.5);
                 cursor: pointer;
             }
             .toc-fab::before {
@@ -1272,6 +1273,7 @@
                 border-top: 2px solid currentColor;
                 border-bottom: 2px solid currentColor;
             }
+            body.toc-open .toc-fab { opacity: 0; pointer-events: none; }
 
             .toc-backdrop {
                 display: block;
