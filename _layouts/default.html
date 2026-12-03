@@ -1288,14 +1288,13 @@
             body.toc-open .toc-backdrop { opacity: 1; pointer-events: auto; }
         }        }
 
-        /* 胶囊玻璃：静止时保留实时模糊，滚动瞬间换成实色，避免每帧重算 backdrop-filter */
-        .top-nav .nav-glass__frost {
-            background: linear-gradient(180deg, rgba(250, 248, 241, 0.82), rgba(246, 243, 233, 0.8));
-        }
-        .top-nav.is-scrolling .nav-glass__frost {
-            -webkit-backdrop-filter: none;
-            backdrop-filter: none;
-            background: linear-gradient(180deg, rgba(250, 248, 241, 0.97), rgba(246, 243, 233, 0.97));
+        /* 胶囊用实色奶白，不要实时模糊 */
+        .top-nav .nav-glass { display: none; }
+        .top-nav[data-scrolled="true"] .nav-pill {
+            background: #fdfbf4;
+            box-shadow:
+                0 16px 34px -22px rgba(15, 48, 79, 0.4),
+                0 2px 6px rgba(15, 48, 79, 0.05);
         }
         </style>
     {% if page.ref == "home" %}
@@ -1531,13 +1530,6 @@
             window.addEventListener("resize", requestScrollSync, { passive: true });
             window.addEventListener("pageshow", requestScrollSync);
             syncScrollState();
-
-            var scrollTimer = null;
-            window.addEventListener("scroll", function () {
-                nav.classList.add("is-scrolling");
-                if (scrollTimer) clearTimeout(scrollTimer);
-                scrollTimer = setTimeout(function () { nav.classList.remove("is-scrolling"); }, 140);
-            }, { passive: true });
 
             var liquidLayer = nav.querySelector(".nav-glass__liquid");
             // 折射层会在粘性导航下方每帧重算 backdrop-filter，滚动时掉帧，直接关掉
