@@ -1107,19 +1107,28 @@
         }
 
         /* ===== 讲义文章：侧栏目录 + 收窄正文 ===== */
-        body.lecture-post .paper-container { width: min(1240px, calc(100% - 36px)); }
-        body.lecture-post .post-header { max-width: 700px; margin: 0 auto 24px; text-align: left; padding-bottom: 26px; }
-        body.lecture-post .post-header h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); line-height: 1.25; margin-bottom: 8px; }
+        body.post .paper-container { width: min(1280px, calc(100% - 36px)); }
+        .post-header {
+            max-width: 760px;
+            margin: 0 auto 24px;
+            padding: 8px 0 26px;
+            text-align: left;
+            border-bottom: 1px solid rgba(15, 48, 79, 0.12);
+        }
+        .post-header h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); line-height: 1.25; margin-bottom: 8px; }
+        .post-content { max-width: 760px; margin: 0 auto; }
+        .post-content--toc { max-width: none; }
+        .post-footer { max-width: 760px; margin-left: auto; margin-right: auto; }
         body.lecture-post .lecture-body > .part:first-child { margin-top: 0; padding-top: 0; }
 
         .lecture-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) 700px minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) 760px minmax(0, 1fr);
             grid-template-areas: ". body toc";
             gap: 0;
             align-items: start;
         }
-        .lecture-body { grid-area: body; min-width: 0; max-width: 700px; }
+        .lecture-body { grid-area: body; min-width: 0; max-width: 760px; }
 
         .lecture-toc {
             grid-area: toc;
@@ -1198,7 +1207,7 @@
         body.lecture-post .lecture .widget { margin: 1.5em 0; }
         body.lecture-post .lecture .grid { margin: 1.2em 0; }
 
-        @media (max-width: 1180px) {
+        @media (max-width: 1200px) {
             .lecture-grid { display: block; }
             .lecture-toc {
                 grid-area: auto;
@@ -1242,7 +1251,7 @@
         </style>
     </noscript>
 </head>
-<body class="{{ page.body_class }}">
+<body class="{{ page.layout }} {{ page.body_class }}">
 
     <div class="paper-background" aria-hidden="true"></div>
 

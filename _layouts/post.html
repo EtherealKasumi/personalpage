@@ -25,7 +25,7 @@ layout: default
 </header>
 {% endif %}
 
-<article class="post-content">
+<article class="post-content{% if content contains "lecture-grid" %} post-content--toc{% endif %}">
     {{ content }}
 </article>
 
