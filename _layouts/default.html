@@ -1288,19 +1288,16 @@
             body.toc-open .toc-backdrop { opacity: 1; pointer-events: auto; }
         }        }
 
-        /* 滚动性能：粘性导航不使用实时模糊/折射 */
-        .top-nav .nav-glass { display: none; }
-        .top-nav[data-scrolled="true"] .nav-pill {
-            background: #faf8f1;
-            box-shadow: 0 14px 30px -20px rgba(15, 48, 79, 0.38), 0 2px 6px rgba(15, 48, 79, 0.05);
+        /* 胶囊玻璃：静止时保留实时模糊，滚动瞬间换成实色，避免每帧重算 backdrop-filter */
+        .top-nav .nav-glass__frost {
+            background: linear-gradient(180deg, rgba(250, 248, 241, 0.82), rgba(246, 243, 233, 0.8));
         }
-        .top-nav .nav-glass__frost,
-        .top-nav:not([data-liquid="ready"]) .nav-glass__frost {
+        .top-nav.is-scrolling .nav-glass__frost {
             -webkit-backdrop-filter: none;
             backdrop-filter: none;
-            background: linear-gradient(180deg, rgba(250, 248, 241, 0.975), rgba(246, 243, 233, 0.975));
+            background: linear-gradient(180deg, rgba(250, 248, 241, 0.97), rgba(246, 243, 233, 0.97));
         }
-</style>
+        </style>
     {% if page.ref == "home" %}
     <link rel="stylesheet" href="{{ '/assets/css/easter-egg.css' | relative_url }}">
     {% endif %}
@@ -1534,6 +1531,13 @@
             window.addEventListener("resize", requestScrollSync, { passive: true });
             window.addEventListener("pageshow", requestScrollSync);
             syncScrollState();
+
+            var scrollTimer = null;
+            window.addEventListener("scroll", function () {
+                nav.classList.add("is-scrolling");
+                if (scrollTimer) clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(function () { nav.classList.remove("is-scrolling"); }, 140);
+            }, { passive: true });
 
             var liquidLayer = nav.querySelector(".nav-glass__liquid");
             // 折射层会在粘性导航下方每帧重算 backdrop-filter，滚动时掉帧，直接关掉
