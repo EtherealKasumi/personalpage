@@ -230,48 +230,20 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
 
 <div class="definition">
   <div class="box-title">定义 3.3 · Fréchet 正则法锥</div>
-  设 \(x^*\in C\)。定义 \(C\) 在 \(x^*\) 处的 Fréchet 正则法锥为切锥的极锥：
-  <div class="math">
+  定义 \(C\) 在 \(x^*\) 处的 Fréchet 正则法锥为切锥的极锥：
   \[
+  
   \widehat N_C(x^*)=T_C(x^*)^\circ
-  =\{v:\langle v,d\rangle\leq0,\ \forall d\in T_C(x^*)\}.
-  \]
-  </div>
-</div>
-
-<p>作为某个集合的极锥，\(\widehat N_C(x^*)\) 自动是闭凸锥，即便 \(T_C(x^*)\) 本身不凸；第 4 节的 Moreau 分解正是靠这一点。</p>
-
-<p>定义里的 \(v\) 只与切锥的每个方向 \(d\) 比较，实际验算时手里却只有集合 \(C\) 中的点。两种说法要接上，一个方向得用切锥的序列定义，另一个方向得用单位球面的紧性，所以它不是定义的同义改写。不少教材反过来把下面的极限式当作定义、把极锥等式当作命题；这里从几何出发先有极锥，等号两边都得证。</p>
-
-<div class="theorem">
-  <div class="box-title">命题 3.1 · 正则法锥的极限上确界刻画</div>
-  设 \(x^*\in C\)，则
-  <div class="math">
-  \[
-  \widehat N_C(x^*)=
+  =
   \left\{
   v:
   \limsup_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}
   \frac{\langle v,x-x^*\rangle}{\|x-x^*\|}
   \leq0
   \right\}.
+  
   \]
-  </div>
 </div>
-
-<details class="proof-box">
-  <summary>证明</summary>
-  <div>
-    <p>记右端集合为 \(M\)，两个方向分开证。</p>
-    <p><strong>先证 \(\widehat N_C(x^*)\subseteq M\)。</strong>用逆否命题。设 \(v\notin M\)，即命题中的上极限大于零，则存在 \(\varepsilon>0\)，使得 \(x^*\) 的任意去心邻域内都有 \(x\in C\) 满足 \(\frac{\langle v,x-x^*\rangle}{\|x-x^*\|}>\varepsilon\)。据此取点列 \(x_k\in C\)、\(x_k\to x^*\)、\(x_k\neq x^*\)，并令 \(u_k=(x_k-x^*)/\|x_k-x^*\|\)，则 \(\|u_k\|=1\) 且</p>
-    <div class="math">\[\frac{\langle v,x_k-x^*\rangle}{\|x_k-x^*\|}=\langle v,u_k\rangle>\varepsilon.\]</div>
-    <p>单位球面紧，故有子列（仍记作 \(u_k\)）收敛到某个 \(u\)，且 \(\|u\|=1\)、\(\langle v,u\rangle\geq\varepsilon>0\)。取 \(t_k=\|x_k-x^*\|>0\)，则 \(t_k\to0\) 而 \((x_k-x^*)/t_k=u_k\to u\)，按切锥定义 \(u\in T_C(x^*)\)。这与 \(v\in T_C(x^*)^\circ\) 矛盾，故 \(v\in\widehat N_C(x^*)\) 时必有 \(v\in M\)。</p>
-    <p><strong>再证 \(M\subseteq\widehat N_C(x^*)\)。</strong>设 \(v\in M\)，任取 \(d\in T_C(x^*)\)，取 \(t_k>0\)、\(t_k\to0\) 与 \(x_k\in C\) 使 \((x_k-x^*)/t_k\to d\)。若 \(d=0\)，则 \(\langle v,d\rangle=0\)，无需再论。设 \(d\neq0\)，此时 \(\|x_k-x^*\|/t_k\to\|d\|>0\)，故 \(k\) 充分大时 \(x_k\neq x^*\)；又 \(x_k\to x^*\)，点列终将落入任一给定的去心邻域，按 \(M\) 的定义有</p>
-    <div class="math">\[\limsup_{k\to\infty}\frac{\langle v,x_k-x^*\rangle}{\|x_k-x^*\|}\leq\limsup_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}\frac{\langle v,x-x^*\rangle}{\|x-x^*\|}\leq0.\]</div>
-    <p>把 \((x_k-x^*)/t_k\) 拆成 \(a_k=\|x_k-x^*\|/t_k\) 与单位向量 \((x_k-x^*)/\|x_k-x^*\|\) 之积，并记 \(b_k=\langle v,x_k-x^*\rangle/\|x_k-x^*\|\)，则 \(\langle v,(x_k-x^*)/t_k\rangle=a_kb_k\)。由上面的上极限估计，对任意 \(\delta>0\)，\(k\) 充分大时 \(b_k\leq\delta\)；又 \(a_k\to\|d\|\)，故有界，设 \(a_k\leq C\)，于是 \(\limsup_{k}a_kb_k\leq C\delta\)。令 \(\delta\to0^+\) 得 \(\limsup_{k}a_kb_k\leq0\)，而 \((x_k-x^*)/t_k\to d\) 保证 \(a_kb_k\to\langle v,d\rangle\)，故 \(\langle v,d\rangle\leq0\)。</p>
-    <p>故 \(v\in T_C(x^*)^\circ=\widehat N_C(x^*)\)。证毕。</p>
-  </div>
-</details>
 
 <p>于是示性函数的次微分可以用几何对象写出来。</p>
 <div class="theorem">
@@ -286,7 +258,7 @@ excerpt: "从示性函数、凸锥对偶与 Moreau 分解出发，一路推到 K
   <div>
     <p>因为 \(x^*\in C\)，所以 \(\delta_C(x^*)=0\)。在次微分定义中，\(x\notin C\) 时 \(\delta_C(x)=+\infty\)，对下极限不构成约束，因此只需考察 \(x\in C\)：</p>
     <div class="math">\[v\in\widehat\partial\delta_C(x^*)\iff \liminf_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}\frac{-\langle v,x-x^*\rangle}{\|x-x^*\|}\geq0 \iff \limsup_{\substack{x\to x^*\\x\in C,\ x\neq x^*}}\frac{\langle v,x-x^*\rangle}{\|x-x^*\|}\leq0.\]</div>
-    <p>对照命题 3.1，这恰好是 \(\widehat N_C(x^*)\) 的刻画。证毕。</p>
+    <p>这恰好是 \(\widehat N_C(x^*)\) 的刻画。证毕。</p>
   </div>
 </details>
 
